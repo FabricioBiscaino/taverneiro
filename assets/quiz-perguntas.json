@@ -1,0 +1,822 @@
+[
+  {
+    "texto": "Em RPGs, a sigla HP costuma representar o quê?",
+    "alternativas": [
+      "Pontos de vida",
+      "Dinheiro",
+      "Velocidade de conexão",
+      "Quantidade de mapas"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "rpg",
+    "explicacao": "HP é a abreviação de Health Points ou Hit Points: a reserva de vida do personagem."
+  },
+  {
+    "texto": "Qual gênero é associado à construção de bases e comando de exércitos em tempo real?",
+    "alternativas": [
+      "RTS",
+      "Jogo de ritmo",
+      "Corrida",
+      "Quebra-cabeça"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "estrategia",
+    "explicacao": "RTS significa estratégia em tempo real. As decisões e o comando das unidades acontecem sem esperar turnos alternados."
+  },
+  {
+    "texto": "O que significa uma partida cooperativa?",
+    "alternativas": [
+      "Jogadores trabalham juntos por um objetivo",
+      "Todos devem jogar sozinhos",
+      "Só o vencedor recebe controles",
+      "A partida sempre é competitiva"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "No cooperativo, os jogadores colaboram para atingir o objetivo, em vez de precisarem competir entre si."
+  },
+  {
+    "texto": "Em jogos, o que um checkpoint normalmente faz?",
+    "alternativas": [
+      "Marca um ponto de retomada",
+      "Aumenta o volume",
+      "Altera a conta do jogador",
+      "Troca o monitor"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Um checkpoint registra um ponto da progressão para retomar a partida, evitando repetir todo o trecho anterior."
+  },
+  {
+    "texto": "Qual expressão costuma indicar combate entre jogadores?",
+    "alternativas": [
+      "PvP",
+      "NPC",
+      "HUD",
+      "FPS do monitor"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "PvP significa Player versus Player: o confronto é entre jogadores."
+  },
+  {
+    "texto": "O que é um NPC?",
+    "alternativas": [
+      "Um personagem controlado pelo jogo",
+      "Um cabo de rede",
+      "Um jogador obrigatório do time",
+      "Uma placa de vídeo"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "NPC significa personagem não jogável. Suas ações são controladas pelo sistema do jogo."
+  },
+  {
+    "texto": "Em uma campanha de RPG, para que serve uma missão secundária?",
+    "alternativas": [
+      "Oferecer um objetivo além da missão principal",
+      "Alterar a senha da conta",
+      "Medir o ping",
+      "Desligar o servidor"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "rpg",
+    "explicacao": "A missão secundária oferece um objetivo adicional; ela não é a missão principal da campanha."
+  },
+  {
+    "texto": "Qual termo descreve o intervalo antes de usar uma habilidade novamente?",
+    "alternativas": [
+      "Cooldown",
+      "Inventário",
+      "Checkpoint",
+      "Loot"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Cooldown é o tempo de recarga de uma habilidade antes de ela ficar disponível novamente."
+  },
+  {
+    "texto": "O que costuma aparecer no inventário de um personagem?",
+    "alternativas": [
+      "Itens carregados",
+      "Somente a lista de servidores",
+      "A senha da conta",
+      "A taxa de atualização do monitor"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "O inventário reúne os objetos que o personagem carrega, como equipamentos e materiais."
+  },
+  {
+    "texto": "Qual recurso costuma recuperar os pontos de vida de um personagem?",
+    "alternativas": [
+      "Uma poção de cura",
+      "Um marcador de mapa",
+      "Uma configuração de idioma",
+      "Um menu de controles"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "A poção de cura é um recurso voltado à recuperação de vida, e não ao aumento de velocidade ou à troca de mapas."
+  },
+  {
+    "texto": "Em qual tipo de jogo explorar, coletar recursos e fabricar equipamentos costuma ser central?",
+    "alternativas": [
+      "Sobrevivência",
+      "Karaokê",
+      "Simulador de xadrez clássico",
+      "Quiz de ortografia"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Jogos de sobrevivência costumam exigir a coleta e a transformação de recursos para continuar vivo e progredir."
+  },
+  {
+    "texto": "O que significa respawn?",
+    "alternativas": [
+      "Reaparecer após ser eliminado",
+      "Apagar um personagem da história",
+      "Comprar uma expansão",
+      "Mudar o nome da conta"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Respawn é o reaparecimento depois de uma eliminação. Não significa reiniciar necessariamente toda a campanha."
+  },
+  {
+    "texto": "Qual expressão costuma indicar confronto contra inimigos controlados pelo jogo?",
+    "alternativas": [
+      "PvE",
+      "PvP",
+      "LAN do teclado",
+      "Taxa de quadros"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "PvE significa Player versus Environment: o desafio vem do ambiente e dos adversários controlados pelo jogo."
+  },
+  {
+    "texto": "O que é loot?",
+    "alternativas": [
+      "Itens ou recompensas obtidos no jogo",
+      "Uma modalidade de internet",
+      "Uma opção de legenda",
+      "Um tipo de monitor"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Loot é o conjunto de itens ou recompensas obtidos, por exemplo, ao explorar ou derrotar inimigos."
+  },
+  {
+    "texto": "Em um jogo por turnos, como as ações normalmente são organizadas?",
+    "alternativas": [
+      "Os participantes agem em etapas alternadas",
+      "Todos precisam agir sem pausa",
+      "Só o narrador pode jogar",
+      "Não existe ordem de ação"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "estrategia",
+    "explicacao": "Nos jogos por turnos, as ações seguem etapas de participação, em vez de todos agirem continuamente em tempo real."
+  },
+  {
+    "texto": "O que um mapa com névoa de guerra costuma esconder?",
+    "alternativas": [
+      "Áreas ainda não reveladas",
+      "O volume da música",
+      "O nome da conta",
+      "O cursor do mouse em todos os menus"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "A névoa de guerra limita a informação sobre o mapa: áreas ainda não reveladas permanecem ocultas."
+  },
+  {
+    "texto": "O que é crafting?",
+    "alternativas": [
+      "Produzir itens usando materiais",
+      "Reiniciar o computador",
+      "Alterar a resolução",
+      "Testar o microfone"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Crafting é a fabricação de um item a partir de materiais ou componentes, conforme uma receita."
+  },
+  {
+    "texto": "Em uma equipe, qual função costuma se concentrar em proteger os aliados e absorver dano?",
+    "alternativas": [
+      "Tanque",
+      "Narrador",
+      "Espectador",
+      "Organizador do campeonato"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "O tanque é a função voltada à resistência e à proteção da equipe, absorvendo parte da pressão dos inimigos."
+  },
+  {
+    "texto": "O que é uma expansão de jogo?",
+    "alternativas": [
+      "Conteúdo adicional que amplia o jogo",
+      "Um modelo de teclado",
+      "Um modo obrigatório de pagamento mensal em todo jogo",
+      "Uma configuração de brilho"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Uma expansão acrescenta conteúdo ao jogo existente, ampliando suas possibilidades."
+  },
+  {
+    "texto": "O que costuma significar um boss em um jogo?",
+    "alternativas": [
+      "Um inimigo de destaque com desafio especial",
+      "O dono da conta Steam",
+      "O fabricante do monitor",
+      "Uma pessoa do suporte técnico"
+    ],
+    "correta": 0,
+    "dificuldade": "facil",
+    "categoria": "geral",
+    "explicacao": "Boss é um inimigo de destaque que costuma exigir uma estratégia ou representar um desafio especial."
+  },
+  {
+    "texto": "Factorio: qual é o produto da receita básica de processamento de petróleo?",
+    "alternativas": [
+      "Gás de petróleo",
+      "Óleo pesado",
+      "Lubrificante",
+      "Ácido sulfúrico"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Oil_processing",
+    "categoria": "geral",
+    "explicacao": "O processamento básico de petróleo gera gás de petróleo. As saídas de óleo pesado e leve pertencem ao processamento avançado."
+  },
+  {
+    "texto": "Factorio: além de petróleo bruto, qual fluido entra na receita de processamento avançado?",
+    "alternativas": [
+      "Água",
+      "Lubrificante",
+      "Vapor",
+      "Ácido sulfúrico"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Oil_processing",
+    "categoria": "geral",
+    "explicacao": "O processamento avançado usa água juntamente com petróleo bruto; por isso a refinaria precisa receber os dois fluidos."
+  },
+  {
+    "texto": "Factorio: quais são as três saídas do processamento avançado de petróleo?",
+    "alternativas": [
+      "Óleo pesado, óleo leve e gás de petróleo",
+      "Vapor, enxofre e plástico",
+      "Lubrificante, ácido e combustível sólido",
+      "Água, carvão e gás de petróleo"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Oil_processing",
+    "categoria": "geral",
+    "explicacao": "A receita avançada fornece três produtos simultâneos: óleo pesado, óleo leve e gás de petróleo."
+  },
+  {
+    "texto": "Factorio: quais cores de fio formam redes de circuitos separadas?",
+    "alternativas": [
+      "Vermelho e verde",
+      "Azul e amarelo",
+      "Preto e branco",
+      "Laranja e violeta"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Circuit_network",
+    "categoria": "geral",
+    "explicacao": "Fios vermelhos e verdes mantêm redes de circuitos separadas, permitindo levar sinais por caminhos distintos."
+  },
+  {
+    "texto": "Factorio: um sinal ferroviário em cadeia azul indica o quê?",
+    "alternativas": [
+      "Algumas saídas livres e outras ocupadas",
+      "Todas as saídas livres",
+      "Todas as saídas ocupadas",
+      "Ausência de trilho conectado"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Rail_chain_signal",
+    "categoria": "geral",
+    "explicacao": "O azul indica uma situação mista: há caminhos de saída disponíveis e outros bloqueados."
+  },
+  {
+    "texto": "Factorio: por que usar sinais em cadeia antes de um cruzamento?",
+    "alternativas": [
+      "Evitar que trens entrem sem poder sair dele",
+      "Aumentar a velocidade máxima do trem",
+      "Inverter automaticamente locomotivas",
+      "Dispensar sinais depois do cruzamento"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Rail_chain_signal",
+    "categoria": "geral",
+    "explicacao": "O sinal em cadeia considera a saída seguinte e ajuda a impedir que o trem pare bloqueando o cruzamento."
+  },
+  {
+    "texto": "Factorio: qual é a saída energética direta de um reator nuclear?",
+    "alternativas": [
+      "Calor",
+      "Eletricidade",
+      "Vapor",
+      "Óleo leve"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Nuclear_reactor",
+    "categoria": "geral",
+    "explicacao": "O reator fornece calor diretamente. A conversão desse calor em eletricidade envolve outros equipamentos."
+  },
+  {
+    "texto": "Factorio: na geração nuclear, o trocador de calor produz qual recurso para as turbinas?",
+    "alternativas": [
+      "Vapor a 500 °C",
+      "Eletricidade diretamente",
+      "Urânio-235",
+      "Água gelada"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://wiki.factorio.com/Nuclear_reactor",
+    "categoria": "geral",
+    "explicacao": "O trocador usa calor para produzir vapor a 500 °C, que alimenta as turbinas."
+  },
+  {
+    "texto": "Terraria: qual chefe inicia o Hardmode ao ser derrotado pela primeira vez num mundo comum?",
+    "alternativas": [
+      "Wall of Flesh",
+      "Skeletron",
+      "Queen Bee",
+      "Eye of Cthulhu"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Hardmode",
+    "categoria": "sobrevivencia",
+    "explicacao": "A primeira derrota da Wall of Flesh num mundo comum inicia a fase Hardmode desse mundo."
+  },
+  {
+    "texto": "Terraria: após derrotar os três chefes mecânicos, o que se quebra para invocar Plantera?",
+    "alternativas": [
+      "Um Bulbo de Plantera",
+      "Um Coração de Cristal",
+      "Um altar demoníaco",
+      "Um Orbe das Sombras"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Mechanical_bosses",
+    "categoria": "sobrevivencia",
+    "explicacao": "O Bulbo de Plantera é o objeto associado à invocação do chefe nessa etapa da progressão."
+  },
+  {
+    "texto": "Terraria: onde aparecem os cultistas que permitem invocar o Lunatic Cultist após os requisitos de progressão?",
+    "alternativas": [
+      "Na entrada da Dungeon",
+      "No centro do Templo da Selva",
+      "Nas ilhas flutuantes",
+      "No fundo do oceano"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Cultists",
+    "categoria": "sobrevivencia",
+    "explicacao": "Os cultistas aparecem na entrada da Dungeon quando os requisitos de progressão foram cumpridos."
+  },
+  {
+    "texto": "Terraria: quantos Pilares Celestiais compõem os Eventos Lunares?",
+    "alternativas": [
+      "Quatro",
+      "Três",
+      "Cinco",
+      "Seis"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Celestial_Pillars",
+    "categoria": "sobrevivencia",
+    "explicacao": "Os Eventos Lunares têm quatro pilares, um para cada uma das associações de combate apresentadas nas perguntas seguintes."
+  },
+  {
+    "texto": "Terraria: qual Pilar Celestial está associado ao combate corpo a corpo?",
+    "alternativas": [
+      "Solar",
+      "Vortex",
+      "Nebula",
+      "Stardust"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Celestial_Pillars",
+    "categoria": "sobrevivencia",
+    "explicacao": "O Pilar Solar é o associado ao combate corpo a corpo entre os quatro Pilares Celestiais."
+  },
+  {
+    "texto": "Terraria: qual Pilar Celestial está associado a armas de longo alcance?",
+    "alternativas": [
+      "Vortex",
+      "Solar",
+      "Nebula",
+      "Stardust"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Celestial_Pillars",
+    "categoria": "sobrevivencia",
+    "explicacao": "O Pilar Vortex corresponde à associação de combate de longo alcance."
+  },
+  {
+    "texto": "Terraria: qual Pilar Celestial está associado à magia?",
+    "alternativas": [
+      "Nebula",
+      "Solar",
+      "Vortex",
+      "Stardust"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Celestial_Pillars",
+    "categoria": "sobrevivencia",
+    "explicacao": "O Pilar Nebula é o associado à magia."
+  },
+  {
+    "texto": "Terraria: qual Pilar Celestial está associado a invocações?",
+    "alternativas": [
+      "Stardust",
+      "Solar",
+      "Vortex",
+      "Nebula"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://terraria.wiki.gg/wiki/Celestial_Pillars",
+    "categoria": "sobrevivencia",
+    "explicacao": "O Pilar Stardust é o associado à classe de invocações."
+  },
+  {
+    "texto": "Stardew Valley: completar todos os conjuntos da Despensa restaura o quê?",
+    "alternativas": [
+      "A estufa",
+      "O ônibus",
+      "Os vagonetes",
+      "A ponte da pedreira"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://stardewvalleywiki.com/Bundles",
+    "categoria": "geral",
+    "explicacao": "A recompensa por completar todos os conjuntos da Despensa é a restauração da estufa."
+  },
+  {
+    "texto": "Stardew Valley: qual transporte é restaurado pelos conjuntos da Sala da Caldeira?",
+    "alternativas": [
+      "Os vagonetes",
+      "O ônibus",
+      "O barco de Willy",
+      "O teleférico"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://stardewvalleywiki.com/Bundles",
+    "categoria": "geral",
+    "explicacao": "A Sala da Caldeira corresponde à restauração dos vagonetes, e não do ônibus."
+  },
+  {
+    "texto": "Stardew Valley: completar os conjuntos do Cofre restaura qual acesso?",
+    "alternativas": [
+      "O ônibus para o Deserto",
+      "A estufa da fazenda",
+      "O elevador das Minas",
+      "O barco para a Ilha Gengibre"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://stardewvalleywiki.com/Bundles",
+    "categoria": "geral",
+    "explicacao": "Os conjuntos do Cofre restauram o ônibus, permitindo o acesso ao Deserto."
+  },
+  {
+    "texto": "Stardew Valley: qual item se leva aos Três Pilares do Deserto para obter a Galaxy Sword?",
+    "alternativas": [
+      "Um Fragmento Prismático",
+      "Uma Lágrima Congelada",
+      "Uma Bateria",
+      "Uma Barra de Irídio"
+    ],
+    "correta": 0,
+    "dificuldade": "medio",
+    "fonte": "https://stardewvalleywiki.com/Galaxy_Sword",
+    "categoria": "geral",
+    "explicacao": "O Fragmento Prismático é o item usado nos Três Pilares do Deserto para obter a Galaxy Sword."
+  },
+  {
+    "texto": "Factorio: na receita avançada, uma saída de fluido cheia causa qual efeito na refinaria?",
+    "alternativas": [
+      "Interrompe toda a receita",
+      "Interrompe somente aquela saída",
+      "Converte excedentes em água",
+      "Descarta o excesso automaticamente"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Oil_processing",
+    "categoria": "geral",
+    "explicacao": "As três saídas fazem parte da mesma receita. Se uma delas não tiver espaço, a refinaria não consegue concluir o processamento."
+  },
+  {
+    "texto": "Factorio: sem produtividade, craquear 40 unidades de óleo pesado com 30 de água produz o quê?",
+    "alternativas": [
+      "30 unidades de óleo leve",
+      "40 unidades de gás de petróleo",
+      "30 unidades de lubrificante",
+      "70 unidades de óleo leve"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Oil_processing",
+    "categoria": "geral",
+    "explicacao": "A receita indicada transforma 40 unidades de óleo pesado e 30 de água em 30 unidades de óleo leve, sem bônus de produtividade."
+  },
+  {
+    "texto": "Factorio: um receptor recebe sinal 20 de cobre no fio vermelho e 10 no verde. Qual valor ele lê para cobre?",
+    "alternativas": [
+      "30",
+      "20",
+      "10",
+      "Dois valores independentes, sem soma"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Circuit_network",
+    "categoria": "geral",
+    "explicacao": "No receptor, os valores do mesmo sinal são somados: 20 + 10 = 30, mesmo vindo de fios de cores diferentes."
+  },
+  {
+    "texto": "Factorio: em um sinal de circuito de 32 bits com sinal, qual é o resultado de 2.147.483.647 + 1?",
+    "alternativas": [
+      "-2.147.483.648",
+      "2.147.483.648",
+      "0",
+      "Permanece 2.147.483.647"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Circuit_network",
+    "categoria": "geral",
+    "explicacao": "Em um inteiro de 32 bits com sinal, somar 1 ao maior valor positivo causa overflow e chega ao menor valor negativo."
+  },
+  {
+    "texto": "Factorio: quais quantidades de isótopos iniciam um ciclo Kovarex padrão?",
+    "alternativas": [
+      "40 de U-235 e 5 de U-238",
+      "5 de U-235 e 40 de U-238",
+      "1 de U-235 e 3 de U-238",
+      "41 de U-235 e 2 de U-238"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Kovarex_enrichment_process",
+    "categoria": "geral",
+    "explicacao": "O ciclo Kovarex padrão precisa iniciar com 40 unidades de U-235 e 5 de U-238 disponíveis."
+  },
+  {
+    "texto": "Factorio: sem produtividade, qual é o ganho líquido de U-235 por ciclo Kovarex?",
+    "alternativas": [
+      "1 unidade",
+      "3 unidades",
+      "40 unidades",
+      "41 unidades"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Kovarex_enrichment_process",
+    "categoria": "geral",
+    "explicacao": "O ganho líquido desconta o material necessário para repetir o ciclo: sem produtividade, sobra uma unidade de U-235 por ciclo."
+  },
+  {
+    "texto": "Factorio: dois reatores de qualidade normal, abastecidos e alinhados lado a lado, geram quanto calor ao todo?",
+    "alternativas": [
+      "160 MW",
+      "80 MW",
+      "120 MW",
+      "240 MW"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Nuclear_reactor",
+    "categoria": "geral",
+    "explicacao": "Cada reator normal tem 40 MW básicos e recebe bônus de vizinhança. Nesse par alinhado, são 80 MW por reator: 160 MW no total."
+  },
+  {
+    "texto": "Factorio: quatro reatores normais abastecidos em quadrado 2×2, com conexões alinhadas, geram quanto calor ao todo?",
+    "alternativas": [
+      "480 MW",
+      "160 MW",
+      "320 MW",
+      "640 MW"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://wiki.factorio.com/Nuclear_reactor",
+    "categoria": "geral",
+    "explicacao": "No quadrado 2×2, cada reator tem dois vizinhos alinhados: 120 MW por reator, totalizando 480 MW."
+  },
+  {
+    "texto": "Terraria: qual trio corresponde aos três chefes mecânicos tradicionais?",
+    "alternativas": [
+      "The Destroyer, The Twins e Skeletron Prime",
+      "Skeletron, Plantera e Golem",
+      "Queen Slime, Duke Fishron e Golem",
+      "The Twins, Eye of Cthulhu e Wall of Flesh"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://terraria.wiki.gg/wiki/Mechanical_bosses",
+    "categoria": "sobrevivencia",
+    "explicacao": "Os três chefes mecânicos tradicionais são The Destroyer, The Twins e Skeletron Prime."
+  },
+  {
+    "texto": "Terraria: qual chefe fornece a chave que abre a porta do Templo da Selva?",
+    "alternativas": [
+      "Plantera",
+      "Golem",
+      "Queen Bee",
+      "Lunatic Cultist"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://terraria.wiki.gg/wiki/Keys",
+    "categoria": "sobrevivencia",
+    "explicacao": "Plantera fornece a chave usada para abrir a porta do Templo da Selva."
+  },
+  {
+    "texto": "Terraria: o que pode deixar Plantera enfurecida durante a luta?",
+    "alternativas": [
+      "O alvo sair da Selva Subterrânea",
+      "O jogador equipar asas",
+      "O jogador usar armas mágicas",
+      "O início de uma noite comum"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://terraria.wiki.gg/wiki/Plantera",
+    "categoria": "sobrevivencia",
+    "explicacao": "Sair da Selva Subterrânea pode ativar o estado enfurecido de Plantera, tornando a luta mais perigosa."
+  },
+  {
+    "texto": "Terraria: qual condição de dano garante a Terraprisma da Empress of Light, num mundo comum sem mods?",
+    "alternativas": [
+      "Todo o dano ao chefe ocorrer durante o dia",
+      "Somente o golpe final ocorrer durante o dia",
+      "Toda a luta ocorrer à noite",
+      "Somente invocações causarem dano"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://terraria.wiki.gg/wiki/Terraprisma",
+    "categoria": "sobrevivencia",
+    "explicacao": "A condição considera todo o dano causado ao chefe durante a luta, e não apenas o horário do golpe final."
+  },
+  {
+    "texto": "Stardew Valley: qual combinação na Forja transforma a Galaxy Sword em Infinity Blade?",
+    "alternativas": [
+      "3 Galaxy Souls e 60 Cinder Shards",
+      "1 Galaxy Soul e 20 Iridium Bars",
+      "3 Prismatic Shards e 60 Stone",
+      "5 Dragon Teeth e 20 Batteries"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Galaxy_Sword",
+    "categoria": "geral",
+    "explicacao": "A transformação completa da Galaxy Sword na Forja usa três Galaxy Souls e 60 Cinder Shards."
+  },
+  {
+    "texto": "Stardew Valley: obter a Galaxy Sword libera quais outras armas na loja da Guilda dos Aventureiros?",
+    "alternativas": [
+      "Galaxy Hammer e Galaxy Dagger",
+      "Infinity Gavel e Infinity Dagger",
+      "Lava Katana e Dragontooth Cutlass",
+      "Neptune’s Glaive e Forest Sword"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Galaxy_Sword",
+    "categoria": "geral",
+    "explicacao": "Obter a Galaxy Sword também libera a compra de Galaxy Hammer e Galaxy Dagger na Guilda dos Aventureiros."
+  },
+  {
+    "texto": "Stardew Valley: sem mods, o que acontece com o progresso de andares ao sair da Skull Cavern?",
+    "alternativas": [
+      "A próxima visita começa no primeiro andar",
+      "Um elevador salva cada cinco andares",
+      "O progresso é salvo a cada vinte andares",
+      "O próximo acesso retoma o último andar"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Skull_Cavern",
+    "categoria": "geral",
+    "explicacao": "A Skull Cavern não conserva uma sequência de andares para a visita seguinte: ao sair e voltar, a exploração recomeça no primeiro andar."
+  },
+  {
+    "texto": "Stardew Valley: qual afirmação distingue a profundidade da Skull Cavern das Minas comuns?",
+    "alternativas": [
+      "Não há limite prático de andares",
+      "Ela termina sempre no andar 120",
+      "Ela termina sempre no andar 100",
+      "Ela possui somente vinte andares"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Skull_Cavern",
+    "categoria": "geral",
+    "explicacao": "A Skull Cavern permite uma exploração de profundidade sem um limite prático, diferentemente da progressão comum das Minas."
+  },
+  {
+    "texto": "Stardew Valley: no desafio Qi’s Hungry Challenge, o que se exige ao alcançar o andar 100 da Skull Cavern?",
+    "alternativas": [
+      "Não consumir comida nem bebida dentro dela",
+      "Não usar escadas de nenhum tipo",
+      "Não carregar uma arma",
+      "Não sofrer nenhum dano"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Qi%27s_Walnut_Room",
+    "categoria": "geral",
+    "explicacao": "O desafio exige alcançar o andar 100 sem consumir comida nem bebida dentro da Skull Cavern."
+  },
+  {
+    "texto": "Stardew Valley: no Qi’s Prismatic Grange, qual é a exigência de quantidade por cor?",
+    "alternativas": [
+      "100 itens de cada uma das seis cores",
+      "10 itens de cada uma das sete cores",
+      "100 itens somando todas as cores",
+      "Um item de cada cor em qualidade irídio"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Qi%27s_Walnut_Room",
+    "categoria": "geral",
+    "explicacao": "A exigência é de 100 itens por cor, cobrindo as seis cores solicitadas no pedido."
+  },
+  {
+    "texto": "Stardew Valley: no Qi’s Cuisine, quais pratos contam para a meta de venda de 100.000g?",
+    "alternativas": [
+      "Os cozinhados após aceitar o pedido",
+      "Quaisquer pratos guardados anteriormente",
+      "Somente pratos comprados no Saloon",
+      "Somente pratos feitos com ingredientes irídio"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Qi%27s_Walnut_Room",
+    "categoria": "geral",
+    "explicacao": "A meta de Qi’s Cuisine considera os pratos preparados depois de aceitar o pedido; pratos antigos não entram nessa contagem."
+  },
+  {
+    "texto": "Stardew Valley: durante Extended Family, a captura de Legend II exige chuva?",
+    "alternativas": [
+      "Não, ao contrário do Legend original",
+      "Sim, em todas as estações",
+      "Somente depois das 18 horas",
+      "Somente usando uma Rain Totem"
+    ],
+    "correta": 0,
+    "dificuldade": "dificil",
+    "fonte": "https://stardewvalleywiki.com/Qi%27s_Walnut_Room",
+    "categoria": "geral",
+    "explicacao": "Legend II não repete a exigência de chuva do Legend original durante o pedido Extended Family."
+  }
+]

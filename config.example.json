@@ -1,0 +1,36 @@
+{
+  "nome": "Taverneiro",
+  "guildId": "1571936917153382551",
+  "canais": {
+    "comandos": "1572024895158747136",
+    "promocoes": "1571941308447068270",
+    "musica": "1572005933180264589",
+    "vozMusica": "1572006001844949122",
+    "auditoria": "1571995369460732107",
+    "boasVindas": "1571940638411194562",
+    "despedidas": "1572035963520024647",
+    "apresentacoes": "1571992563353649162",
+    "regras": "1571940757257064530",
+    "anuncios": "1571941070290423879",
+    "ranking": "1572192579242557530"
+  },
+  "promocoes": { "ativo": true, "intervaloMinutos": 30, "descontoMinimo": 20, "gratuitos": true, "maximoPorRodada": 15 },
+  "auditoria": { "ativo": true, "modo": "todos", "canais": [], "categorias": [], "eventosServidor": true },
+  "protecao": { "ativo": false, "limite": 8, "janelaSegundos": 10, "silenciar": false },
+  "boasVindas": { "ativo": true, "cargoId": "" },
+  "despedidas": { "ativo": true },
+  "musica": { "volume": 40, "limiteFila": 50, "maximoMinutos": 120, "sairAposMinutos": 2 },
+  "xp": {
+    "ativo": true,
+    "mensagemXP": 10,
+    "intervaloMensagemSegundos": 60,
+    "limiteDiarioMensagem": 300,
+    "vozXP": 5,
+    "intervaloVozMinutos": 5,
+    "limiteDiarioVoz": 300,
+    "atualizarPainelMinutos": 5,
+    "canaisTexto": ["1571936920186003530", "1571939618364854342", "1571941189287018647", "1571998414374178887"],
+    "cargosAutomaticos": true,
+    "cargos": []
+  }
+}

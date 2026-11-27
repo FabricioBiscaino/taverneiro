@@ -1,0 +1,924 @@
+{
+  "schema": 1,
+  "versao": "3.4.0",
+  "minimoAtualizador": "3.4.0",
+  "nodeMajor": 24,
+  "arquivos": [
+    {
+      "nome": ".prettierignore",
+      "bytes": 92,
+      "sha256": "7d7e025a48dc3220c9889585683519b7b18fd4a89bc0c440778de5fb1d290250"
+    },
+    {
+      "nome": ".prettierrc.json",
+      "bytes": 155,
+      "sha256": "a93faff7b6ca317032d3227a68bd6fd6275499d9c45ac7e9accf891a39da819a"
+    },
+    {
+      "nome": "GUIA-DE-FUNCOES.md",
+      "bytes": 36948,
+      "sha256": "af35623f6e84ec968584777dc57c45f29694a5660973acc5d30674b76c187c6e"
+    },
+    {
+      "nome": "LEIA-ME.md",
+      "bytes": 142914,
+      "sha256": "ae4b28d19f2d517468c5c07c56383cefa97b76d427eef98752c92ffbe39c04ee"
+    },
+    {
+      "nome": "MANUTENCAO.md",
+      "bytes": 33585,
+      "sha256": "49c681151c08de486ebb26d002420503b101b45290ffd91cf386564cdba8a836"
+    },
+    {
+      "nome": "assets/fonts/Cinzel.ttf",
+      "bytes": 125468,
+      "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+    },
+    {
+      "nome": "assets/fonts/Nunito.ttf",
+      "bytes": 276932,
+      "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207"
+    },
+    {
+      "nome": "assets/fonts/OFL-Cinzel.txt",
+      "bytes": 4383,
+      "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
+    },
+    {
+      "nome": "assets/fonts/OFL-Nunito.txt",
+      "bytes": 4385,
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
+    },
+    {
+      "nome": "assets/guardiao-da-taverna-avatar.png",
+      "bytes": 1081745,
+      "sha256": "23dc46b4ddcc23233ae33534322301a544746a24d9ac6dddd6da61c07aa612fc"
+    },
+    {
+      "nome": "assets/quiz-perguntas.json",
+      "bytes": 29945,
+      "sha256": "439e6c430bfca7d83447e92a54a549ae5df7dca2f7c9f19d9eedd4840e94a0af"
+    },
+    {
+      "nome": "atalhos/backup/Backup do banco.cmd",
+      "bytes": 61,
+      "sha256": "55a7253650245dd2fcd3c01863fb6af7109f51fe0a23548dfb812b60c089318d"
+    },
+    {
+      "nome": "atalhos/backup/Restaurar backup.cmd",
+      "bytes": 130,
+      "sha256": "b259ef0ee4bf38867aa29d454e675bade3841b3d815223eee55a6dcad03aebf2"
+    },
+    {
+      "nome": "atalhos/diagnostico/Diagnosticar painel.cmd",
+      "bytes": 117,
+      "sha256": "33f48c08409bbf305aaf86c25712a3fb5388800fe2c3a8396a4fd3f0533eb339"
+    },
+    {
+      "nome": "atalhos/diagnostico/Diagnosticar segundo plano.cmd",
+      "bytes": 251,
+      "sha256": "35a279009802eae1c0d944a1862f5523e3966162041a1b5f5e25be8c6c8b53f6"
+    },
+    {
+      "nome": "atalhos/diagnostico/Diagnostico.cmd",
+      "bytes": 67,
+      "sha256": "0541ae47a17b7b1d970cb4de16765554aa7416a17851c18469f8b3de29c25661"
+    },
+    {
+      "nome": "atalhos/execucao/Ativar segundo plano.cmd",
+      "bytes": 444,
+      "sha256": "a8af87a7bad7c2b93dad4585334ee3d5ad83f417e16bbf708a54b9795a6549a6"
+    },
+    {
+      "nome": "atalhos/execucao/Desativar inicio automatico.cmd",
+      "bytes": 185,
+      "sha256": "de14754e22ccdc9fe236e5359e1d4c33f051883949c5230e8a24b656bab8fe15"
+    },
+    {
+      "nome": "atalhos/execucao/Iniciar em segundo plano.cmd",
+      "bytes": 185,
+      "sha256": "198cecf3292bd2d02dc3f2b2da5c05bf549ceca7ba9427b7aa47a4f5ebc6deee"
+    },
+    {
+      "nome": "atalhos/execucao/Iniciar.cmd",
+      "bytes": 400,
+      "sha256": "ee10b74da7de32dd1198ec5085543cf99124c5b3274ea5fad28651dd4d6c2272"
+    },
+    {
+      "nome": "atalhos/execucao/Parar segundo plano.cmd",
+      "bytes": 183,
+      "sha256": "0632af8068836471f279a23fd68aed3dfc5a39bee4111ff00565a2fd4f6dd83c"
+    },
+    {
+      "nome": "atalhos/execucao/Status segundo plano.cmd",
+      "bytes": 168,
+      "sha256": "45630bb0a971a313925965ede153795091508a9d42fef640988c33800e911e53"
+    },
+    {
+      "nome": "atalhos/instalacao/Configurar.cmd",
+      "bytes": 131,
+      "sha256": "82343becd87b0c6a4eb92ae2804132d6392c8bc5fc2960c6f22bf47dbbc4f7e2"
+    },
+    {
+      "nome": "atalhos/instalacao/Instalar.cmd",
+      "bytes": 129,
+      "sha256": "9a6a723a950aee4360c059a4ef0b904e99536cca1ff7a418e087c69e8f5b7e48"
+    },
+    {
+      "nome": "atalhos/manutencao/Recuperar atualizacao.cmd",
+      "bytes": 75,
+      "sha256": "69195c7e581a10a3a85208a6e8b2017d183cc1829bef8c9d11f1e934e5ef62d3"
+    },
+    {
+      "nome": "atalhos/painel/Painel.cmd",
+      "bytes": 122,
+      "sha256": "042f818c12018a503ebf2586e294a30cc48c92830091cd2250d98ba8dfc6426e"
+    },
+    {
+      "nome": "logo.png",
+      "bytes": 1081745,
+      "sha256": "23dc46b4ddcc23233ae33534322301a544746a24d9ac6dddd6da61c07aa612fc"
+    },
+    {
+      "nome": "package-lock.json",
+      "bytes": 41869,
+      "sha256": "324a7544a017e559d1d66c39ce2b768acf3fb8b28756d00f1b60587fd163890c"
+    },
+    {
+      "nome": "package.json",
+      "bytes": 620,
+      "sha256": "c802a47e7690dc081e1c8fd910886fbb2bdcdb9ffd9b2c81888d754047e59f0f"
+    },
+    {
+      "nome": "requirements.txt",
+      "bytes": 28,
+      "sha256": "5ddc294c7868e5039f3b060035c6bd92cd28fb067dd3b1be15fc3c749eccf842"
+    },
+    {
+      "nome": "scripts/Configurar.ps1",
+      "bytes": 3945,
+      "sha256": "a772298a636cae627d9b53b72677f060bd4cca4a8bfee865aef370abbde9859a"
+    },
+    {
+      "nome": "scripts/Instalar.ps1",
+      "bytes": 1711,
+      "sha256": "056c4d61da8a20d9fc9906f45f80a890212a7d4d51fac1f6003c8065dd98791e"
+    },
+    {
+      "nome": "scripts/Restaurar.ps1",
+      "bytes": 414,
+      "sha256": "f105c1a304a84986e8b1f4fb325bc1b5bc6d816e3b3d436011100c3e8d462f12"
+    },
+    {
+      "nome": "scripts/atualizador-pacote.cjs",
+      "bytes": 9606,
+      "sha256": "c83fe5a1ff27bc7601a6c89620b00b8d8fec21eed06fbbf2716be9e6d6e19eb7"
+    },
+    {
+      "nome": "scripts/atualizador-worker.cjs",
+      "bytes": 15949,
+      "sha256": "d83744b31389a61f295e6b8420dfe1d8a6a518ea1f0a181cbaeacd2b5676a46b"
+    },
+    {
+      "nome": "scripts/banco.js",
+      "bytes": 1233,
+      "sha256": "c2e8d4751f4c94995d0c7c9048731c4b0b3199cec7e2c432e52b8ce563ca2296"
+    },
+    {
+      "nome": "scripts/configurar-seguro.js",
+      "bytes": 3406,
+      "sha256": "9e489c4be4c08dc6de8c59d050086ff42aa917e26c778b423d97591c6e522d59"
+    },
+    {
+      "nome": "scripts/diagnostico-painel.js",
+      "bytes": 1201,
+      "sha256": "6dee3757ecf54a93ddf2d5884b74652872a71d1c405f7f3fd45f2088afa400b3"
+    },
+    {
+      "nome": "scripts/diagnostico-vbs.vbs",
+      "bytes": 90,
+      "sha256": "2ab61ea80a35de7fd759983d08e2cc4fb5c8b830ab8146beb0ea18e2d25ea5a8"
+    },
+    {
+      "nome": "scripts/diagnostico.js",
+      "bytes": 3060,
+      "sha256": "a86e8811b708fdb6ca88c7969788919fdcfa6d21faea3f1e790cee2ec6812212"
+    },
+    {
+      "nome": "scripts/painel.js",
+      "bytes": 3439,
+      "sha256": "96ba5908e56c372174a8880bd6ae13e96ef2e9a2723c372fe3449c096dfce3b2"
+    },
+    {
+      "nome": "scripts/recuperar-atualizacao.cjs",
+      "bytes": 1655,
+      "sha256": "de9baf9922967d8b9da3592543906f82a93db8429ac820beaaf749888ea079d5"
+    },
+    {
+      "nome": "scripts/segundo-plano.js",
+      "bytes": 5884,
+      "sha256": "e3cc2cd51b953053ae4ce32d627271c8961d3bf5bfed39854517de5a507e9913"
+    },
+    {
+      "nome": "scripts/segundo-plano.vbs",
+      "bytes": 692,
+      "sha256": "5af393b142810f50f7ebe159f16b648c8796ee28966c5d1b5d2cb74f10104dc5"
+    },
+    {
+      "nome": "scripts/verificar-dependencias.js",
+      "bytes": 2436,
+      "sha256": "8456b3c181043ae998ba394f7e69d34ab6af03d960099b33804528f4ffca632e"
+    },
+    {
+      "nome": "scripts/windows-background.ps1",
+      "bytes": 12515,
+      "sha256": "cc3be3398b6a9b3517ad7e6df01c78ec68b63365623f89944710e21ee80a8e27"
+    },
+    {
+      "nome": "scripts/windows-dpapi.ps1",
+      "bytes": 960,
+      "sha256": "c885abc02f93a34efeef1be843a32ec7ef7a3b145358107cc70f7c74e760a610"
+    },
+    {
+      "nome": "src/activities-cards.js",
+      "bytes": 13771,
+      "sha256": "2e588328752a3c3b79fee336864291f97ee06ac79520715e147af67cbc28212d"
+    },
+    {
+      "nome": "src/activities-commands.js",
+      "bytes": 529,
+      "sha256": "886af9134fdca61a4f372b0930ae6c069f7288711bc82ca82e36178522b735ed"
+    },
+    {
+      "nome": "src/activities-core.js",
+      "bytes": 12998,
+      "sha256": "8a2510af6bd1699a592704f4cb34afc91353461c3fe92ae773ee900499ee11b5"
+    },
+    {
+      "nome": "src/activities-jobs.js",
+      "bytes": 17567,
+      "sha256": "63436b768820a073796635071b405de853ebcab32be52242d67ecdf9d2079274"
+    },
+    {
+      "nome": "src/activities-service.js",
+      "bytes": 31904,
+      "sha256": "2d25ed91edbd48bbf5a09d700e8b6501ea232c7d87433a025d73c34c76191544"
+    },
+    {
+      "nome": "src/activity-channels.js",
+      "bytes": 732,
+      "sha256": "5f56fafc02c4deeadd07a7a8c933f64e1efa343ddd2ee8649d9561e0d842410d"
+    },
+    {
+      "nome": "src/activity-codes.js",
+      "bytes": 5038,
+      "sha256": "2bfee66930187a0ca9c1177048236bc25373c05c624863b23bda05099a67f45d"
+    },
+    {
+      "nome": "src/activity-records.js",
+      "bytes": 1321,
+      "sha256": "a0b9c525d8f07df7f1af9c56b02cf0e7aee2b78caf68889550c081c6a3f8e3b6"
+    },
+    {
+      "nome": "src/agenda-channels.js",
+      "bytes": 1705,
+      "sha256": "75a09159a7fa664105f60cb6722268ea3211caffd15cc1ab25e73b2648bbbaae"
+    },
+    {
+      "nome": "src/agenda-recurring.js",
+      "bytes": 1808,
+      "sha256": "6ca3d21ec7db49ccec2e43063a6fcae0307349dce5cbea850be28e2a60ed9e0d"
+    },
+    {
+      "nome": "src/audit-format.js",
+      "bytes": 15995,
+      "sha256": "79370844e1e8b2f8583cee68c3969a7b3f661923f393864db8eb8d27790594e0"
+    },
+    {
+      "nome": "src/audit-message-cache.js",
+      "bytes": 13858,
+      "sha256": "d693ae162c7f563c4d8a5cad5219556bbef6105578b2761bfe57242b6b14ce70"
+    },
+    {
+      "nome": "src/audit-message-cards.js",
+      "bytes": 7506,
+      "sha256": "7399af4625cc97769582ce800173d569f58bfd5c5ef0427fed70152bef96b376"
+    },
+    {
+      "nome": "src/audit-policy.js",
+      "bytes": 6406,
+      "sha256": "fafe312fa5e8316a0862b09de597a663abdbd455537b27961bb3e303bd8e0cae"
+    },
+    {
+      "nome": "src/bot-identity.js",
+      "bytes": 1934,
+      "sha256": "289a0496218aa0820a1eb8494a22a31b1fe33fa142bc1e9fd2f17b966dad2f4c"
+    },
+    {
+      "nome": "src/card-text.js",
+      "bytes": 1868,
+      "sha256": "fd708f104271a5b9714ce55635fc842c95211664b1a4a6294d53584ba925a329"
+    },
+    {
+      "nome": "src/comando/agenda.js",
+      "bytes": 5483,
+      "sha256": "fea101a00c7523fe38060975a14f0150ce66bd2c3a632d4e025fa57ee1397a5f"
+    },
+    {
+      "nome": "src/comando/ajuda.js",
+      "bytes": 3725,
+      "sha256": "8d5a0b957813a14f2a63f5796ba249c70dbf90bab7cc2cc2725ada7f955d9a9f"
+    },
+    {
+      "nome": "src/comando/alerta.js",
+      "bytes": 4165,
+      "sha256": "ae4e04a8c4fccd69f9c716f6578502fa00bc46a9a7c82edb39632e3aa07c5369"
+    },
+    {
+      "nome": "src/comando/aniversario.js",
+      "bytes": 1856,
+      "sha256": "016353803b6e657295f0dff346fff38650f10d69715919e1a42e46062f1a8bd9"
+    },
+    {
+      "nome": "src/comando/anunciar.js",
+      "bytes": 1614,
+      "sha256": "c874b4a870b0e644ce876536aa708f7c2571503e1c3ec88888f4d21ce4e9a4c1"
+    },
+    {
+      "nome": "src/comando/atendimento.js",
+      "bytes": 2510,
+      "sha256": "41b5f9166f23964f148d97408ac8f03c7809ac6770ea456caabd94aae1b4e1de"
+    },
+    {
+      "nome": "src/comando/auditoria.js",
+      "bytes": 2136,
+      "sha256": "dc0a8f3ea3df68cdbb79441589c9f6d7bef62c77be8454b6a01b165088618d28"
+    },
+    {
+      "nome": "src/comando/boas_vindas.js",
+      "bytes": 2402,
+      "sha256": "5e094bcc9cd171cb1d67624c14c899977d4164c8c85bac10f97ea3b806116e35"
+    },
+    {
+      "nome": "src/comando/campeonato.js",
+      "bytes": 5454,
+      "sha256": "f771400e7b244a91cd7d892521a48ba19f343aeab4470f3a65a75cf5850fda89"
+    },
+    {
+      "nome": "src/comando/cargo_botao.js",
+      "bytes": 2211,
+      "sha256": "0ae21366dbd64ff120df90aad62ab8496d04beb3685225647830e29cb0ade453"
+    },
+    {
+      "nome": "src/comando/configurar.js",
+      "bytes": 3040,
+      "sha256": "c89faf381fe3dca9ba7436edc6c9a89b2e531a5cedcd3f93aab82bbd979fdd8b"
+    },
+    {
+      "nome": "src/comando/conquista.js",
+      "bytes": 3177,
+      "sha256": "718e539cb2daf5d764dc7793f1840ac9f49c2482d7e8a529a641f2134f9c4bf9"
+    },
+    {
+      "nome": "src/comando/dados.js",
+      "bytes": 1191,
+      "sha256": "b7aad834d48831588c2244deaf62bf9236c5222ae2f4b2db013ad840a5485ff1"
+    },
+    {
+      "nome": "src/comando/deixar_de_seguir.js",
+      "bytes": 1009,
+      "sha256": "d143c3ec98d1c19b11bf67a5f8764b94c4f8c51930a61c98829e2e5777475809"
+    },
+    {
+      "nome": "src/comando/despedidas.js",
+      "bytes": 1952,
+      "sha256": "c335a2cec4a339998584088d7b9dbc1b54da21ab8967640c91d54623f22637a8"
+    },
+    {
+      "nome": "src/comando/destaque.js",
+      "bytes": 7268,
+      "sha256": "e42f7f25d7de82b7c7e6dc478912b4b0b1171749e12b0d10fe48b9b7d1a2a1e9"
+    },
+    {
+      "nome": "src/comando/diagnostico.js",
+      "bytes": 678,
+      "sha256": "fce7f273e45e3e10fb8b84cfd325483839e4b55d165cc5fcd61adbda08a25ac0"
+    },
+    {
+      "nome": "src/comando/equipes.js",
+      "bytes": 2602,
+      "sha256": "5e8606726cde3ec91f560ad3911b43cd158bb1e488dbf10d2e531cb2443e173d"
+    },
+    {
+      "nome": "src/comando/grupo.js",
+      "bytes": 3397,
+      "sha256": "179e54f62d0c3df4ee6fbc02c78d782ef09aa9ddb370c6773faedc40b9b6d59c"
+    },
+    {
+      "nome": "src/comando/lembrar.js",
+      "bytes": 2711,
+      "sha256": "f7b80b82c64707e07a81effcd86c354ad0a28c3ca796b8906abffb7553cf51fb"
+    },
+    {
+      "nome": "src/comando/mentor.js",
+      "bytes": 8851,
+      "sha256": "42e42b7805ee12b5a3279b37fab5fbacf629ba4817d9de06a4812bdce55274fd"
+    },
+    {
+      "nome": "src/comando/mesa.js",
+      "bytes": 7622,
+      "sha256": "89583fd0523f986fdd5601c809fcfdeadecbd8fe7dd4de0a23209315f007d98c"
+    },
+    {
+      "nome": "src/comando/moderar.js",
+      "bytes": 9526,
+      "sha256": "7f9b9c277d7fef1f6b299afb0510845f59224a4c4dff87f209295d9475d25946"
+    },
+    {
+      "nome": "src/comando/musica.js",
+      "bytes": 2346,
+      "sha256": "c60dd248319b55c302830c5b9e04e2f33184b39fb2c3da4515a4ba820e5c6159"
+    },
+    {
+      "nome": "src/comando/nivel.js",
+      "bytes": 1250,
+      "sha256": "9c37d3e63612f438a1254f53bf7d18eab24bbb478199c37b4d0e5f5c6aeb68c8"
+    },
+    {
+      "nome": "src/comando/painel.js",
+      "bytes": 877,
+      "sha256": "9976c5a0a387acf4d9bd82717e7b266f7ac8d085b6003e16c292c3706d55c696"
+    },
+    {
+      "nome": "src/comando/perfil.js",
+      "bytes": 6325,
+      "sha256": "0223c421684fe8833f96d2f10ab7ba02cd25cfe76805b375043d03aaf22ab849"
+    },
+    {
+      "nome": "src/comando/playlist.js",
+      "bytes": 7361,
+      "sha256": "0eac6bbad354a0e68400ec093046a7e92d2e1a37864832c0e59fe032c5d406a6"
+    },
+    {
+      "nome": "src/comando/promocoes.js",
+      "bytes": 4488,
+      "sha256": "86165841e56e9ac3673043a2989adb435fb55dfdcb25970bf590e46f54ffc91e"
+    },
+    {
+      "nome": "src/comando/protecao.js",
+      "bytes": 2126,
+      "sha256": "892a515452aa649e8b064ecc0664c880fde048d3f5acda67fff93e6b579dca4c"
+    },
+    {
+      "nome": "src/comando/quiz.js",
+      "bytes": 4594,
+      "sha256": "3797fe75f2dc283c9fd98ee642ff26d587cd66336215248828966163a65d92bc"
+    },
+    {
+      "nome": "src/comando/ranking.js",
+      "bytes": 1001,
+      "sha256": "41107c7ed63aa83e4a8cf2717acfac62f5cd19407ca7742d4df76f5502d61e01"
+    },
+    {
+      "nome": "src/comando/seguidos.js",
+      "bytes": 938,
+      "sha256": "6b85126063c4a07ea6f306c9c9865c53e1a796d96191f1946bee694bfca6c626"
+    },
+    {
+      "nome": "src/comando/seguir.js",
+      "bytes": 1654,
+      "sha256": "a25b0d4293f7f841a766661f8a6347fa4be4a942f363dc582be9373d3ceeee77"
+    },
+    {
+      "nome": "src/comando/servidor.js",
+      "bytes": 2336,
+      "sha256": "eea73eea1766a2a8a8bcc5ffd248c0a9fee3704e9e07ca2539c3c7b6719c1766"
+    },
+    {
+      "nome": "src/comando/status.js",
+      "bytes": 2335,
+      "sha256": "c2ccbb2a0c411b4114193b6e127df4e750105e1603833b8d2ceed4484c47fbed"
+    },
+    {
+      "nome": "src/comando/steam.js",
+      "bytes": 1328,
+      "sha256": "645b16b9ca7c745f991e511f24d1ad088e917bd2f9a4cd3a514c030f67925084"
+    },
+    {
+      "nome": "src/comando/streamer.js",
+      "bytes": 5220,
+      "sha256": "ab6576ebd1f0a5c509b3529b370f4dbfb625f2c00f52c3e103b4d9c7e9868249"
+    },
+    {
+      "nome": "src/comando/taverna.js",
+      "bytes": 8128,
+      "sha256": "7350436ffe574cecb17c40825cab06c55cb4b0ba26bed6cb9bfba857e10fe163"
+    },
+    {
+      "nome": "src/comando/votacao.js",
+      "bytes": 5699,
+      "sha256": "61fae1009a94a7d1523132624b8d159248464d354cc06d8d756f353e166d8bdf"
+    },
+    {
+      "nome": "src/comando/xp.js",
+      "bytes": 3372,
+      "sha256": "e829cf2999b049aa2d81ed22d27be851efb29caa5e1246ad6268b2405a60ee54"
+    },
+    {
+      "nome": "src/command-builders.js",
+      "bytes": 1896,
+      "sha256": "6cbfd65831b74850d30ee4d6bb5201f8e2b8c30a932103766a9e69bc80479069"
+    },
+    {
+      "nome": "src/command-errors.js",
+      "bytes": 17683,
+      "sha256": "2d7751a3e5a8fab06645a633a01e1d64cbdf86f9e27b20161ae3d23b94b70123"
+    },
+    {
+      "nome": "src/command-files.js",
+      "bytes": 624,
+      "sha256": "7c899975f0d0b1dbdb147eb9506559c2877612eb2028e2ab674917fa3e169bcc"
+    },
+    {
+      "nome": "src/command-registry.js",
+      "bytes": 1238,
+      "sha256": "3ccc8587a28651ed452df730bf6053b4fb17b1b6e7a3743b8fff7b4d69f61306"
+    },
+    {
+      "nome": "src/command-sync.js",
+      "bytes": 574,
+      "sha256": "42b45457687656edeeb7f5c3fb1514ec62697b2915927a82c7acd7156b3c7c52"
+    },
+    {
+      "nome": "src/command-visibility.js",
+      "bytes": 1548,
+      "sha256": "38a9797d81f9aafdaac0ef357c00ef564d20072095928288604111e89590a59f"
+    },
+    {
+      "nome": "src/commands.js",
+      "bytes": 666,
+      "sha256": "bc4a1f6b7a82ff4b29ce5566a87718b35983465c6c4a41936e1f8f719126ca18"
+    },
+    {
+      "nome": "src/community-upgrades.js",
+      "bytes": 14911,
+      "sha256": "f15e753616df7b54f6aec40c7205c45aeccc16110b8e76534b46db0def709c1e"
+    },
+    {
+      "nome": "src/community.js",
+      "bytes": 22997,
+      "sha256": "bf6f68127dfcc3fc1814313ccfc29514e733f288f30b9a4bc14a92bbee28276c"
+    },
+    {
+      "nome": "src/configuracao/migracoes.js",
+      "bytes": 1493,
+      "sha256": "09b02d6abde28ef69e03b2b8b48c8ef619858e3747d050f90d39a181bed3bdda"
+    },
+    {
+      "nome": "src/configuracao/operacao.js",
+      "bytes": 990,
+      "sha256": "7ad7d4c68fbee5a9ffa246fe3d79bb80f2128f31172306cceb03f24292887303"
+    },
+    {
+      "nome": "src/data-retention.js",
+      "bytes": 11660,
+      "sha256": "b5f1b20ca6db9f03d575e5df8f6c37da4d09f4cc573624bb8c88933f2cc76178"
+    },
+    {
+      "nome": "src/database.js",
+      "bytes": 6763,
+      "sha256": "c92c8d6e2a71fe5af5f7ed4fa5497211167886549839ec8e85da70c032a814a1"
+    },
+    {
+      "nome": "src/discord-http.js",
+      "bytes": 703,
+      "sha256": "1a269a7b203f56702e311424c617a23c1456073e23373d13ec7c31728a9c8a41"
+    },
+    {
+      "nome": "src/epic.js",
+      "bytes": 3842,
+      "sha256": "57c13f9279b82f1964766fac3193fe62f233427404a800921ed2fcb5af39fb2e"
+    },
+    {
+      "nome": "src/feature-extensions.js",
+      "bytes": 26954,
+      "sha256": "13ae3dd7da47d479f19738c9c980ecbcf0ffda210ce2d750f6df71e834a545b3"
+    },
+    {
+      "nome": "src/group-service.js",
+      "bytes": 19627,
+      "sha256": "4b5445335bfdb61c6bb2e4644e7ac460d55cd3725e05f1aa49f1ac826ee97b32"
+    },
+    {
+      "nome": "src/group-voice.js",
+      "bytes": 6926,
+      "sha256": "8c0f4e39dad0f6c9b8388971943e4ed1b52ea25bbc89555699b20e2b4a94df0e"
+    },
+    {
+      "nome": "src/handlers.js",
+      "bytes": 8241,
+      "sha256": "a75018045b91699b8dc4f16ce2b7b6012074e8a7a16be3c9e14068a1769a8e7d"
+    },
+    {
+      "nome": "src/highlight-media.js",
+      "bytes": 9652,
+      "sha256": "0c12794b20d5a681c16fd36858d9795e1582badb1f9b434b43dd3ca396a5af0a"
+    },
+    {
+      "nome": "src/index.js",
+      "bytes": 13827,
+      "sha256": "c154647b309621b88ea9d1c2a7df2299247cd1e3589306f1c2a34fda34d06b0a"
+    },
+    {
+      "nome": "src/mentor-card.js",
+      "bytes": 720,
+      "sha256": "0953716914dfafdc4ad3bf477f3f05f8cc323db356c54be50789dbdab60e9925"
+    },
+    {
+      "nome": "src/message-templates.js",
+      "bytes": 9536,
+      "sha256": "3c16fdf6783629adb8818ba43e9b14991b7026eaf5c76b9ed775c9ea3df15ee2"
+    },
+    {
+      "nome": "src/music-votes.js",
+      "bytes": 1232,
+      "sha256": "30fab0a048231eb5b0c8e577e7d4169fe1662ff2f469f99ea1fea32638e993db"
+    },
+    {
+      "nome": "src/music.js",
+      "bytes": 24460,
+      "sha256": "556e615a3e014b89374eafc43b7143f72e6e39e9f9a8cad5050480ef7b43207c"
+    },
+    {
+      "nome": "src/panel-auth.js",
+      "bytes": 14640,
+      "sha256": "7ccaef33b5f17ba6f2de921b1c6c4ced14605c6ee9ecb06ab8c80740a0eea640"
+    },
+    {
+      "nome": "src/panel-avatar.js",
+      "bytes": 1983,
+      "sha256": "3e7e0d42cf1368545e0f0f090aff40b43e1f708b828770b012e3e8997b5a4d83"
+    },
+    {
+      "nome": "src/panel-backups.js",
+      "bytes": 8238,
+      "sha256": "80b772c2baecd25eb11cff19f8fc7e6b750f5e2fe1b936674750092aba6d0ebf"
+    },
+    {
+      "nome": "src/panel-bridge.js",
+      "bytes": 3860,
+      "sha256": "ad8edea8139e1105006178d25df41cb2c99cfd73cbb916f8bd93c12333d3ebfa"
+    },
+    {
+      "nome": "src/panel-choices.js",
+      "bytes": 3908,
+      "sha256": "173887db23b055eca03a75c3d7b62b99163b7f901240a777ce7d5fb610d9dd2d"
+    },
+    {
+      "nome": "src/panel-control.js",
+      "bytes": 3658,
+      "sha256": "713268faccae1c33fcb5d44b75cf9c10b0cfd919617b6280dce1c5d0e86fac14"
+    },
+    {
+      "nome": "src/panel-diagnostic.js",
+      "bytes": 2493,
+      "sha256": "39bc2fd3cb792d58bff6985976e2c2e5ba06809f77cd33544a7f4fd00a4f9bb2"
+    },
+    {
+      "nome": "src/panel-experience.js",
+      "bytes": 24145,
+      "sha256": "709d9ed84d7b836e27228a65d9601507cee872ae1f6566d11c292826d8d6676c"
+    },
+    {
+      "nome": "src/panel-function-checks.js",
+      "bytes": 2740,
+      "sha256": "a007163e4513ed03de8ed558f58db6e47b1f253e53c7041a98773423fcaeeccc"
+    },
+    {
+      "nome": "src/panel-history.js",
+      "bytes": 1481,
+      "sha256": "37a28a125930a0b1b14ddbb517c356c1654884a24ba5d8e5d06fb04e253fb1fa"
+    },
+    {
+      "nome": "src/panel-page.js",
+      "bytes": 22388,
+      "sha256": "d129776967f40c4c3a984e1bc60caa2639940cabe65e0a7d9c6b1fe763af5361"
+    },
+    {
+      "nome": "src/panel-previews.js",
+      "bytes": 6253,
+      "sha256": "1ab6edff11079d1bcfbf318eebdd946d7c99a37f735cea5cc7bf03e37310feb2"
+    },
+    {
+      "nome": "src/panel-server.js",
+      "bytes": 31670,
+      "sha256": "39bd104a4c20a48f25f684bba8bac4232fede1ddc4173bbec691020eae93911a"
+    },
+    {
+      "nome": "src/panel-settings.js",
+      "bytes": 26059,
+      "sha256": "967e0053e3ebec011240d2212e8604a4ec4ad876b6f072e4ad4cfa89d099de37"
+    },
+    {
+      "nome": "src/panel-ui.js",
+      "bytes": 10059,
+      "sha256": "cc73ccc9d028af53253000ef3cb4d609ae025c1d36598437c6236f615b3c28fd"
+    },
+    {
+      "nome": "src/playlist-publications.js",
+      "bytes": 4893,
+      "sha256": "c521d2d1fe52368502cb4be80ad768fb5497e57bdfde2a0d12278e083074bbbd"
+    },
+    {
+      "nome": "src/promotion-notifications.js",
+      "bytes": 4009,
+      "sha256": "a3758b975f4cb3764e90ebaf2ce88b6e1481f30495d8552991fb4015cc1129cf"
+    },
+    {
+      "nome": "src/promotion-settings.js",
+      "bytes": 946,
+      "sha256": "f6e23b3e35c96172a94dc503eca150b817e52645935cd987503b1c48dcf8bbf6"
+    },
+    {
+      "nome": "src/publication-bindings.js",
+      "bytes": 3066,
+      "sha256": "2ee4af162391861f78e24d4be3eb74d7caba42e7707d92a296e8048b7601ede1"
+    },
+    {
+      "nome": "src/publication-maintenance.js",
+      "bytes": 12769,
+      "sha256": "bc4a81306340fda6948a1bda0b7f9dd0be06ed781981a2edc476fbb7f0bc8fb6"
+    },
+    {
+      "nome": "src/quiz-card.js",
+      "bytes": 3367,
+      "sha256": "5ac2395b77cf75e41723d581c82084f0d8e014fc333a311c2183c92980bcd7e5"
+    },
+    {
+      "nome": "src/quiz-images.js",
+      "bytes": 9581,
+      "sha256": "b605f415da7f92c6b3f84772f26d61e259d5b645f535eb7b8871c100d227072c"
+    },
+    {
+      "nome": "src/quiz-learning.js",
+      "bytes": 2137,
+      "sha256": "d64fa6a02fb6c48167f10c636e02e2228c2431e742faf59d8edb2712c8507499"
+    },
+    {
+      "nome": "src/quiz-ranking.js",
+      "bytes": 5139,
+      "sha256": "745e76f1157ae2d58bec0095855419c1e9ca203b0903b8246b5a3441a41ef701"
+    },
+    {
+      "nome": "src/quiz-settings.js",
+      "bytes": 1851,
+      "sha256": "0e5e4305961e53bf7e3f9f9ce3750865a9b436de94a329940890e10e3533578a"
+    },
+    {
+      "nome": "src/restore.js",
+      "bytes": 2954,
+      "sha256": "d2ef9fac7fb6f84e6e53d184f8ae3197986010272f68c8d4eebb78750e9c67f0"
+    },
+    {
+      "nome": "src/runtime.js",
+      "bytes": 4065,
+      "sha256": "bdea14de7ea5af61b72741ee8627261ef98ac3a07bc531ff704b80a41edb40cc"
+    },
+    {
+      "nome": "src/seguranca/logs.js",
+      "bytes": 2080,
+      "sha256": "4745c04ca894757dca590b0bf0b1f850ced3212ae08253c8595ba88ef7acc8d5"
+    },
+    {
+      "nome": "src/steam.js",
+      "bytes": 11209,
+      "sha256": "bc6e2e338c165f4975bd9fff42101094205cf8343f91a7163a9836d14cdcdcdc"
+    },
+    {
+      "nome": "src/store.js",
+      "bytes": 1713,
+      "sha256": "d87c245d8dce1ff153abf104a48115ed8d6ad5f7788c2fa2b3b129c9ad234805"
+    },
+    {
+      "nome": "src/streamer-approvals.js",
+      "bytes": 11954,
+      "sha256": "d9a746900cb4f2bbe6ec79ee688b6f151950095db78d951f9a95ce5823afd8ff"
+    },
+    {
+      "nome": "src/streamer-cards.js",
+      "bytes": 3589,
+      "sha256": "d9db165f64fb5c5b6e47ebc1907f9e628be7e8060c5654855a584cd03558045e"
+    },
+    {
+      "nome": "src/streamer-panel-page.js",
+      "bytes": 8618,
+      "sha256": "37dee841bd51577c5c6ddd35082fc534474a175dbcc2a4ce50fe7f934252c41e"
+    },
+    {
+      "nome": "src/streamer-panel.js",
+      "bytes": 4724,
+      "sha256": "ec07d4f1306aad93b4c1cc52a2c8564c4da22be5e342625bdc201d50645101e3"
+    },
+    {
+      "nome": "src/streamer-providers.js",
+      "bytes": 8150,
+      "sha256": "0987882de721a24a7864326d0597df058a980b8a825adf08c1fa0beb34458d7c"
+    },
+    {
+      "nome": "src/streamer-service.js",
+      "bytes": 29512,
+      "sha256": "253bd139512869315f7880a9e073333c5e0db66c0f7504cd39dcd02d4a093124"
+    },
+    {
+      "nome": "src/streamer-settings.js",
+      "bytes": 4142,
+      "sha256": "7dcd7293b2803d2cfec29f5341ae1e885f119aa2b4e0506bdb8bb150a9923a9a"
+    },
+    {
+      "nome": "src/temp-voice-settings.js",
+      "bytes": 1982,
+      "sha256": "8710b4a786aa6838c1f11be66b8783b6cadd6768daa2eaf00ed89e8443f3f0f6"
+    },
+    {
+      "nome": "src/temp-voice.js",
+      "bytes": 36669,
+      "sha256": "4d5c3315d5028447e4449e84b0b69932a5b07b4f3080b14a9a171537fa2e83ec"
+    },
+    {
+      "nome": "src/ticket-forms.js",
+      "bytes": 7855,
+      "sha256": "9a7791ab94661f3949794e36c65687903769a7dc720faaa4f245da36e816ebfb"
+    },
+    {
+      "nome": "src/update-github.js",
+      "bytes": 7409,
+      "sha256": "8378c01a4f36bb0c080633e2299d6d6bc40c5653f1998045762ed561c75a73b0"
+    },
+    {
+      "nome": "src/update-handoff.js",
+      "bytes": 2754,
+      "sha256": "4e5406ee07a737377ce590c3fb19d3fd13760be72dc808621262b88aa22d05e8"
+    },
+    {
+      "nome": "src/update-manager.js",
+      "bytes": 18787,
+      "sha256": "853bd4120fa17995b840ec1840a4c88975aaa7b21af89835f9a2ce4ac0815b7b"
+    },
+    {
+      "nome": "src/update-panel.js",
+      "bytes": 10048,
+      "sha256": "6ae486805fabbbe570790719ca32142653a9e5ed31c26390d4ed4dc00685b39d"
+    },
+    {
+      "nome": "src/upgrade-panel.js",
+      "bytes": 9747,
+      "sha256": "9bf804e47623995e39f2ddaea9f93ecd8d931e3f42905e764741cf69cdefe1f0"
+    },
+    {
+      "nome": "src/upgrade-settings.js",
+      "bytes": 4635,
+      "sha256": "2a91d82f7f13c34fd4a4cc113867f2b8c39cc09ac6eec51507fa9f9211441636"
+    },
+    {
+      "nome": "src/upgrade-ui.js",
+      "bytes": 1276,
+      "sha256": "3c7662c5ef6d0592c640410e86676d10644ea245a39bea919f7fe523b83f97bb"
+    },
+    {
+      "nome": "src/utils.js",
+      "bytes": 6194,
+      "sha256": "e18e2869f4deea1213a77e030756b4aa27532072acde08e3d5984bb66731d4d0"
+    },
+    {
+      "nome": "src/vault.js",
+      "bytes": 4275,
+      "sha256": "74fd4ca766bda5a80bf795ec674d6748453a7482180772727f695fe7162e982d"
+    },
+    {
+      "nome": "src/xp-event-bonus.js",
+      "bytes": 1669,
+      "sha256": "627be742dbe5d7ec0c5ac1e085509357737c4b22a13e1b27b1947d0f9b3e80b1"
+    },
+    {
+      "nome": "src/xp-goals.js",
+      "bytes": 1172,
+      "sha256": "dde9d1a7b5fda356ec3e4429fe0d4f7a25ffa31cb98c5d66e1fe8a14d31070f3"
+    },
+    {
+      "nome": "src/xp-images.js",
+      "bytes": 12489,
+      "sha256": "0c218c616977054f52a4d5423c840d321f2761a5b4464626c54f767bddfc6047"
+    },
+    {
+      "nome": "src/xp-service.js",
+      "bytes": 22066,
+      "sha256": "ef9317cc69ba253144612310cdeace2aa781b86be218b29e58098100380db030"
+    },
+    {
+      "nome": "src/xp.js",
+      "bytes": 8158,
+      "sha256": "3375c60ae7a8c2f7a4a5051f9b4adec34e37866ac800295d1f2e595793293bf2"
+    }
+  ],
+  "remover": []
+}

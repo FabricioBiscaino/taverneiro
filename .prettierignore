@@ -1,0 +1,9 @@
+node_modules/
+data/
+.env
+.venv/
+runtime.json
+config.json
+assets/
+logo.png
+package-lock.json

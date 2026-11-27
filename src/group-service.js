@@ -1,0 +1,517 @@
+import { publicCode } from './activity-codes.js';
+/** Grupos com reserva de vaga, confirmação explícita e uma única mudança de horário. */
+import { randomBytes } from 'node:crypto';
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle } from 'discord.js';
+import { ensure, parseBrasilia } from './activities-core.js';
+import { plain, stamp, mention } from './activities-cards.js';
+import { GroupVoice } from './group-voice.js';
+const live = (r) => ['aberto', 'em_jogo'].includes(r.status);
+export class GroupService {
+  constructor(up) {
+    this.up = up;
+    this.s = up.s;
+    this.voice = new GroupVoice(up);
+  }
+  init(r) {
+    r.versaoGrupo = 3;
+    r.geracao ??= 0;
+    r.reagendamentos ??= 0;
+    r.reservas ??= {};
+    r.reconfirmacoes ??= {};
+    r.inscritos ??= [];
+    r.espera ??= [];
+    return r;
+  }
+  reserved(r) {
+    return Object.keys(r.reservas).length + Object.keys(r.reconfirmacoes).length;
+  }
+  free(r) {
+    return Math.max(0, r.capacidade - r.inscritos.length - this.reserved(r));
+  }
+  deadline(r, reconfirm = false) {
+    return r.status === 'em_jogo' || this.s.now() >= r.inicio
+      ? this.s.now() + this.up.cfg.grupos.duranteSegundos * 1000
+      : Math.min(
+          this.s.now() +
+            (reconfirm
+              ? this.up.cfg.grupos.reconfirmarSegundos
+              : this.up.cfg.grupos.antesSegundos) *
+              1000,
+          r.inicio + this.up.cfg.grupos.duranteSegundos * 1000,
+        );
+  }
+  info(r) {
+    return `**Game:** ${plain(r.jogo)}\n**Organizador:** ${mention(r.criador)}\n**Horário:** ${stamp(r.inicio)}\n**Confirmados:** ${r.inscritos.map(mention).join(', ') || 'Nenhum'}\n**Na fila:** ${r.espera.map(mention).join(', ') || 'Ninguém'}\n**Reagendamento utilizado:** ${r.reagendamentos} de 1`;
+  }
+  async create(i) {
+    const s = this.s,
+      o = i.options;
+    s.quota(s.data.registros, i.user.id, 3, (r) => r.tipo === 'grupo' && live(r));
+    await s.channel('grupos', i.guild);
+    const r = this.init(
+      s.record('grupo', {
+        criador: i.user.id,
+        jogo: o.getString('jogo', true),
+        inicio: parseBrasilia(o.getString('horario', true), s.now()),
+        capacidade: o.getInteger('vagas', true),
+        detalhes: o.getString('detalhes') ?? '',
+        inscritos: [i.user.id],
+        espera: [],
+        preparando: true,
+      }),
+    );
+    try {
+      await this.voice.ensureRoom(r);
+      r.preparando = false;
+      s.save();
+    } catch (e) {
+      r.preparando = false;
+      r.erroSala = true;
+      s.save();
+      throw e;
+    }
+    s.achievement(i.user.id, 'primeiro_grupo');
+    return s.reply(`⚔️ Grupo criado: ${await s.publish(r)}`);
+  }
+  async join(r, id) {
+    this.init(r);
+    ensure(live(r), 'As inscrições deste grupo foram encerradas.');
+    if (r.inscritos.includes(id)) return 'Você já está confirmado neste grupo.';
+    if (r.reservas[id] || r.reconfirmacoes[id])
+      return 'Você tem uma vaga reservada. Responda ao convite privado; se a DM não chegou, use /grupo confirmar.';
+    if (r.espera.includes(id)) return 'Você já está na fila. Aguarde sua vez.';
+    if (!r.espera.length && this.free(r) > 0) {
+      r.inscritos.push(id);
+      r.vozSuja = true;
+      this.s.save();
+      this.s.achievement(id, 'primeiro_grupo');
+      await this.s.publish(r);
+      try {
+        return await this.voice.move(r, id);
+      } catch (e) {
+        this.s.recordFailure('grupo_voz', e);
+        return 'Sua vaga foi confirmada, mas não consegui mover você. Confira o acesso da sala com a equipe.';
+      }
+    }
+    ensure(r.espera.length < 100, 'A fila chegou ao limite de 100 pessoas.');
+    r.espera.push(id);
+    this.s.save();
+    await this.fill(r);
+    await this.s.publish(r);
+    return 'Você entrou na fila. A vaga só será liberada quando chegar sua vez e você aceitar.';
+  }
+  async fill(r) {
+    if (!this.up.enabled('grupo') || !live(r)) return;
+    while (this.free(r) > 0 && r.espera.length) {
+      const id = r.espera.shift();
+      if (r.inscritos.includes(id) || r.reservas[id] || r.reconfirmacoes[id]) continue;
+      const token = randomBytes(6).toString('hex'),
+        expires = this.deadline(r);
+      r.reservas[id] = { token, expira: expires };
+      this.s.save();
+      await this.up.queueAction(
+        `grupo:vaga:${r.id}:${r.geracao}:${id}:${token}`,
+        id,
+        'grupo',
+        r.id,
+        [
+          ['aceitar', 'Aceitar vaga e entrar'],
+          ['desistir', 'Desistir'],
+        ],
+        `⚔️ **Sua vez na fila!**\n${this.info(r)}\n\nConfirme até ${stamp(expires)}. O convite é pessoal.`,
+        { generation: r.geracao, expires, details: { reserva: token } },
+      );
+    }
+  }
+  async confirm(r, id) {
+    ensure(live(r), 'Este grupo foi encerrado.');
+    const pending = r.reservas[id] ?? r.reconfirmacoes[id];
+    ensure(
+      pending && pending.expira > this.s.now(),
+      'Sua reserva não está mais disponível. Entre novamente na fila.',
+    );
+    delete r.reservas[id];
+    delete r.reconfirmacoes[id];
+    ensure(
+      r.inscritos.length < r.capacidade,
+      'A capacidade mudou. Peça à equipe para revisar as vagas.',
+    );
+    r.inscritos.push(id);
+    r.vozSuja = true;
+    this.s.save();
+    await this.s.publish(r);
+    try {
+      return await this.voice.move(r, id);
+    } catch (e) {
+      this.s.recordFailure('grupo_voz', e);
+      return 'Vaga confirmada. Não consegui mover você agora; entre na sala do grupo ou procure a equipe.';
+    }
+  }
+  async leave(r, id) {
+    ensure(
+      r.criador !== id,
+      'Como organizador, transfira a organização com /grupo transferir ou encerre o grupo informando o motivo.',
+    );
+    r.inscritos = r.inscritos.filter((x) => x !== id);
+    r.espera = r.espera.filter((x) => x !== id);
+    delete r.reservas[id];
+    delete r.reconfirmacoes[id];
+    r.vozSuja = true;
+    this.s.save();
+    await this.fill(r);
+    await this.voice.sync(r);
+    await this.s.publish(r);
+    return 'Sua participação foi retirada. A próxima pessoa da fila receberá a reserva.';
+  }
+  async keep(r, id) {
+    ensure(r.criador === id, 'Somente o organizador atual responde esta confirmação.');
+    ensure(live(r), 'Este grupo foi encerrado.');
+    r.confirmacao = { geracao: r.geracao, resposta: 'manter', data: this.s.now() };
+    this.s.save();
+    await this.s.publish(r);
+    return 'Partida confirmada. O segundo aviso desse horário foi cancelado.';
+  }
+  async reschedule(r, id, when, reason) {
+    ensure(
+      r.criador === id || (await this.up.isStaffId(id)),
+      'Somente o organizador ou a equipe pode reagendar.',
+    );
+    ensure(live(r), 'Este grupo foi encerrado.');
+    ensure(r.reagendamentos < 1, 'O único reagendamento deste grupo já foi utilizado.');
+    ensure(reason.length >= 3 && reason.length <= 300, 'Informe um motivo de 3 a 300 caracteres.');
+    const start = parseBrasilia(when, this.s.now()),
+      old = r.inicio,
+      participants = r.inscritos.filter((x) => x !== r.criador),
+      waiting = [...Object.keys(r.reservas), ...r.espera];
+    r.reagendamentos = 1;
+    r.geracao++;
+    r.inicio = start;
+    r.status = 'aberto';
+    r.inicioReal = null;
+    r.confirmacao = null;
+    r.semRespostaAvisada = false;
+    r.reservas = {};
+    r.reconfirmacoes = {};
+    r.inscritos = [r.criador];
+    r.espera = [...new Set(waiting.filter((x) => !participants.includes(x) && x !== r.criador))];
+    r.motivoReagendamento = reason;
+    r.vozSuja = true;
+    for (const uid of participants)
+      r.reconfirmacoes[uid] = {
+        expira: this.deadline(r, true),
+        token: randomBytes(6).toString('hex'),
+      };
+    this.s.save();
+    const users = new Set([...participants, ...r.espera]);
+    for (const uid of users) {
+      const expires = r.reconfirmacoes[uid]?.expira ?? start;
+      await this.up.queueAction(
+        `grupo:reagendado:${r.id}:${r.geracao}:${uid}`,
+        uid,
+        'grupo',
+        r.id,
+        [
+          ['novo_sim', 'Confirmar novo horário'],
+          ['novo_nao', 'Não poderei participar'],
+        ],
+        `📅 **Grupo reagendado**\n${this.info(r)}\n**Horário anterior:** ${stamp(old)}\n**Motivo:** ${plain(reason)}\n${r.reconfirmacoes[uid] ? `Sua vaga tem prioridade até ${stamp(expires)}.` : 'Sua posição na fila foi preservada. Você pode confirmar interesse ou desistir.'}`,
+        { generation: r.geracao, expires },
+      );
+    }
+    await this.voice.sync(r);
+    await this.s.publish(r);
+    return 'Reagendamento confirmado e participantes avisados. O limite de uma alteração foi utilizado; os lembretes serão calculados para o novo horário.';
+  }
+  async finish(r, id, reason, cancelled = false) {
+    ensure(
+      r.criador === id || (await this.up.isStaffId(id)),
+      'Somente o organizador ou a equipe pode encerrar.',
+    );
+    ensure(live(r), 'O grupo já foi encerrado.');
+    ensure(
+      reason.length >= 3 && reason.length <= 300,
+      'Informe um motivo de 3 a 300 caracteres; ele será compartilhado.',
+    );
+    const users = new Set([
+      ...r.inscritos,
+      ...r.espera,
+      ...Object.keys(r.reservas),
+      ...Object.keys(r.reconfirmacoes),
+    ]);
+    r.status = cancelled ? 'cancelado' : 'concluido';
+    r.encerradoEm = this.s.now();
+    r.motivoEncerramento = reason;
+    r.geracao++;
+    r.reservas = {};
+    r.reconfirmacoes = {};
+    this.s.save();
+    for (const uid of users)
+      await this.up.notify(
+        `grupo:encerrado:${r.id}:${uid}`,
+        uid,
+        'grupo',
+        `⚔️ **Grupo encerrado**\n**Game:** ${plain(r.jogo)}\n**Organizador:** ${mention(r.criador)}\n**Horário previsto:** ${stamp(r.inicio)}\n**Motivo:** ${plain(reason)}`,
+        { record: r.id, generation: r.geracao },
+      );
+    await this.s.publish(r);
+    await this.advertise(r);
+    await this.voice.cleanup(r);
+    return 'Grupo encerrado. Participantes e fila foram avisados do motivo. A sala será mantida enquanto houver pessoas.';
+  }
+  async transfer(r, uid, newId) {
+    ensure(
+      r.criador === uid || (await this.up.isStaffId(uid)),
+      'Somente o organizador ou equipe pode transferir.',
+    );
+    ensure(live(r) && r.inscritos.includes(newId), 'Escolha um participante confirmado.');
+    r.criador = newId;
+    r.confirmacao = null;
+    r.semRespostaAvisada = false;
+    r.vozSuja = true;
+    this.s.save();
+    await this.up.notify(
+      `grupo:transferido:${r.id}:${newId}:${this.s.now()}`,
+      newId,
+      'grupo',
+      `Você assumiu a organização do grupo de **${plain(r.jogo)}**. Reagendamentos utilizados: ${r.reagendamentos} de 1.`,
+      { record: r.id, generation: r.geracao },
+    );
+    await this.s.publish(r);
+    return 'Organização transferida. O limite de reagendamento do grupo foi preservado.';
+  }
+  async start(r) {
+    if (r.status !== 'aberto') return;
+    r.status = 'em_jogo';
+    r.inicioReal = this.s.now();
+    for (const p of Object.values(r.reservas))
+      p.expira = Math.min(p.expira, this.s.now() + this.up.cfg.grupos.duranteSegundos * 1000);
+    for (const p of Object.values(r.reconfirmacoes))
+      p.expira = Math.min(p.expira, this.s.now() + this.up.cfg.grupos.duranteSegundos * 1000);
+    this.s.save();
+    await this.s.publish(r);
+  }
+  async advertise(r) {
+    const cfg = this.up.cfg.grupos;
+    if (!this.up.enabled('grupo')) return;
+    const available =
+      live(r) && this.free(r) > 0 && !r.espera.length && !this.reserved(r) && !r.salaVaziaDesde;
+    if (!cfg.canalDivulgacaoId) return;
+    if (!available) {
+      if (r.divulgacao) {
+        const ch = await this.s.client.channels.fetch(r.divulgacao.canal);
+        const msg = await ch.messages.fetch(r.divulgacao.mensagem).catch((e) => {
+          if (e.code === 10008) return null;
+          throw e;
+        });
+        if (msg?.author.id === this.s.client.user.id)
+          await msg.edit({
+            ...this.s.view(
+              '⚔️ ' + plain(r.jogo),
+              this.info(r) +
+                '\n' +
+                (live(r)
+                  ? 'Sem vagas livres. Entre pelo card do grupo para aguardar na fila.'
+                  : 'Grupo encerrado.'),
+            ),
+            components: [],
+            allowedMentions: { parse: [] },
+          });
+      }
+      return;
+    }
+    const ch = await this.s.channel('grupos', null, cfg.canalDivulgacaoId);
+    const payload = {
+      ...this.s.view(
+        '⚔️ A aventura precisa de reforços!',
+        `${this.info(r)}\n**Vagas disponíveis:** ${this.free(r)}\n${r.status === 'em_jogo' ? 'Partida em andamento.' : 'Inscrições abertas.'}`,
+      ),
+      components: [
+        new ActionRowBuilder().addComponents(
+          new ButtonBuilder()
+            .setCustomId(`gp:${r.id}:${r.geracao}:entrar`)
+            .setLabel('Participar do grupo')
+            .setStyle(ButtonStyle.Success),
+        ),
+      ],
+    };
+    if (r.divulgacao?.canal === ch.id) {
+      const old = await ch.messages.fetch(r.divulgacao.mensagem).catch((e) => {
+        if (e.code === 10008) return null;
+        throw e;
+      });
+      if (old && old.author.id === this.s.client.user.id) await old.edit(payload);
+    }
+    if (
+      r.ultimaDivulgacao &&
+      this.s.now() - r.ultimaDivulgacao < cfg.divulgarIntervaloMinutos * 60000
+    )
+      return;
+    const mentionText =
+      cfg.mencao === 'everyone'
+        ? '@everyone'
+        : cfg.mencao === 'here'
+          ? '@here'
+          : cfg.mencao === 'cargo' && cfg.cargoVagas
+            ? `<@&${cfg.cargoVagas}>`
+            : '';
+    const m = await ch.send({
+      ...payload,
+      content: mentionText || undefined,
+      allowedMentions: {
+        parse: ['everyone', 'here'].includes(cfg.mencao) ? ['everyone'] : [],
+        roles: cfg.mencao === 'cargo' ? [cfg.cargoVagas] : [],
+      },
+    });
+    r.divulgacao = { canal: ch.id, mensagem: m.id };
+    r.ultimaDivulgacao = this.s.now();
+    this.s.save();
+  }
+  async tick() {
+    for (const r of Object.values(this.s.data.registros).filter((r) => r.tipo === 'grupo')) {
+      this.init(r);
+      if (r.preparando) continue;
+      try {
+        if (this.s.locks.has('registro:' + r.id)) continue;
+        await this.s.lock('registro:' + r.id, async () => {
+          if (!this.up.enabled('grupo')) return;
+          if (!live(r)) {
+            await this.advertise(r);
+            await this.voice.cleanup(r);
+            return;
+          }
+          if (!r.proximaVoz || r.proximaVoz <= this.s.now())
+            try {
+              if (this.up.cfg.grupos.salas && !r.sala) await this.voice.ensureRoom(r);
+              if (r.vozSuja) {
+                await this.voice.sync(r);
+                r.vozSuja = false;
+              }
+              r.erroSala = false;
+              r.proximaVoz = null;
+              this.s.save();
+            } catch (error) {
+              r.erroSala = true;
+              r.proximaVoz = this.s.now() + 60000;
+              this.s.recordFailure('grupo_voz', error);
+              await this.up.notifyStaff(
+                'grupo',
+                `Não consegui preparar o acesso à sala do grupo ${publicCode(r)}. Confira categoria e permissões. Lembretes e fila continuam ativos.`,
+                r.id,
+              );
+            }
+          if (r.status === 'aberto' && this.s.now() >= r.inicio) await this.start(r);
+          for (const table of [r.reservas, r.reconfirmacoes])
+            for (const [uid, p] of Object.entries(table))
+              if (p.expira <= this.s.now()) {
+                delete table[uid];
+                this.s.save();
+                await this.up.notify(
+                  `grupo:expirado:${r.id}:${uid}:${p.token}`,
+                  uid,
+                  'grupo',
+                  'Seu prazo de confirmação terminou. Você pode entrar novamente na fila pelo card.',
+                  { record: r.id, generation: r.geracao },
+                );
+              }
+          await this.fill(r);
+          if (r.status === 'aberto' && !r.confirmacao) {
+            for (const minutes of [60, 30]) {
+              const due = r.inicio - minutes * 60000;
+              if (
+                this.s.now() < due ||
+                this.s.now() >= r.inicio ||
+                (minutes === 60 && this.s.now() >= r.inicio - 30 * 60000)
+              )
+                continue;
+              // A segunda confirmação só existe se a primeira não teve resposta concluída.
+              await this.up.queueAction(
+                `grupo:organizador:${r.id}:${r.geracao}:${r.criador}:${minutes}`,
+                r.criador,
+                'grupo',
+                r.id,
+                [
+                  ['manter', 'Manter grupo'],
+                  ...(r.reagendamentos < 1 ? [['reagendar', 'Reagendar — 1 disponível']] : []),
+                  ['encerrar', 'Encerrar grupo'],
+                ],
+                `⚔️ **Confirmação da jogatina**\n${this.info(r)}\n\nDeseja manter a partida? Este grupo pode ser reagendado apenas uma vez.`,
+                {
+                  generation: r.geracao,
+                  expires: r.inicio,
+                  details: { organizador: true, minutes },
+                },
+              );
+            }
+          }
+          if (r.status === 'em_jogo' && !r.confirmacao && !r.semRespostaAvisada) {
+            await this.up.notifyStaff(
+              'grupo',
+              `O organizador de **${plain(r.jogo)}** não concluiu a confirmação. O grupo permanece ativo.`,
+              r.id,
+            );
+            r.semRespostaAvisada = true;
+            this.s.save();
+          }
+          await this.advertise(r);
+        });
+      } catch (error) {
+        this.s.recordFailure('grupos', error);
+      }
+    }
+  }
+  async voiceEvent(before, after) {
+    if (!this.up.enabled('grupo') || after.guild.id !== this.s.config.guildId) return;
+    const uid = after.id ?? after.member?.id;
+    for (const r of Object.values(this.s.data.registros).filter(
+      (r) => r.tipo === 'grupo' && r.sala,
+    )) {
+      await this.s.lock('registro:' + r.id, () => this.voiceRecord(r, before, after, uid));
+    }
+  }
+  async voiceRecord(r, before, after, uid) {
+    if (!this.up.enabled('grupo')) return;
+    if (!live(r)) {
+      if (before.channelId === r.sala || after.channelId === r.sala) await this.voice.cleanup(r);
+      return;
+    }
+    if (
+      before.channelId === r.sala &&
+      after.channelId !== r.sala &&
+      uid === r.criador &&
+      (!r.ultimaSaidaAviso || this.s.now() - r.ultimaSaidaAviso > 120000)
+    ) {
+      r.ultimaSaidaAviso = this.s.now();
+      this.s.save();
+      await this.up.queueAction(
+        `grupo:saiu:${r.id}:${this.s.now()}`,
+        uid,
+        'grupo',
+        r.id,
+        [
+          ['manter', 'O grupo continua'],
+          ['volto', 'Volto em breve'],
+          ['encerrar', 'Encerrar grupo'],
+        ],
+        `Você saiu da sala de **${plain(r.jogo)}**. A jogatina terminou? A saída sozinha não encerra o grupo.`,
+        {
+          generation: r.geracao,
+          expires: this.s.now() + 86400000,
+          details: { organizador: true, alertarEm: this.s.now() + 15 * 60000 },
+        },
+      );
+    }
+    if (
+      after.channelId === this.up.cfg.grupos.salaEsperaId &&
+      r.inscritos.includes(uid) &&
+      Object.values(this.s.data.registros).filter(
+        (g) => g.tipo === 'grupo' && live(g) && g.inscritos.includes(uid),
+      ).length === 1
+    )
+      await this.voice.move(r, uid);
+    if (before.channelId === r.sala || after.channelId === r.sala) {
+      const ch = await this.s.client.channels.fetch(r.sala);
+      r.salaVaziaDesde = ch.members.some((m) => !m.user.bot) ? null : this.s.now();
+      this.s.save();
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Estado e credenciais locais: nunca versionar.
+/data/
+/node_modules/
+/runtime.json
+/config.json
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.pid
+*.zip
+.taverneiro-atualizando.json
+.teste-escrita-atualizador-*
+*.upd-*
+*.tmp-*
