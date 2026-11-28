@@ -44,6 +44,7 @@ export function helpEmbed(config) {
             '/equipes',
             '/dados',
             '/votacao',
+            '/aventura indicar • lista • retirar • resultado — Aventuras Esquecidas',
             '/quiz ranking • perfil — pontos e estatísticas pessoais',
             '/destaque',
             '/mesa criar • ver • nome • vagas • trancar • liberar',

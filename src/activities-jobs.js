@@ -143,6 +143,7 @@ async function birthday(s, id, saved) {
 export async function activityTick(s) {
   const now = s.now();
   await s.upgrades.tick();
+  await s.adventures.tick();
   // Atualiza cards já publicados em lotes pequenos, sem emitir novas mensagens no histórico.
   for (const r of Object.values(s.data.registros)
     .filter(
@@ -153,6 +154,7 @@ export async function activityTick(s) {
           'agenda',
           'campeonato',
           'votacao',
+          'aventura',
           'destaques',
           'atendimento',
           'playlist',
@@ -207,6 +209,7 @@ export async function activityTick(s) {
   });
   for (const r of Object.values(s.data.registros)) {
     if (!activityCommandEnabled(s.config, r.tipo)) continue;
+    if(r.tipo==='aventura' && !s.adventures.enabled())continue;
     if (
       ['quiz', 'votacao', 'destaques'].includes(r.tipo) &&
       r.status === 'aberto' &&

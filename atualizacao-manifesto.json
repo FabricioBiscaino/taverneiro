@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "versao": "3.4.0",
+  "versao": "3.5.0",
   "minimoAtualizador": "3.4.0",
   "nodeMajor": 24,
   "arquivos": [
@@ -16,18 +16,18 @@
     },
     {
       "nome": "GUIA-DE-FUNCOES.md",
-      "bytes": 36948,
-      "sha256": "af35623f6e84ec968584777dc57c45f29694a5660973acc5d30674b76c187c6e"
+      "bytes": 38054,
+      "sha256": "04435bc56c914620f6458862d1bd2cf90761913a92b7517640a992c81027bb52"
     },
     {
       "nome": "LEIA-ME.md",
-      "bytes": 142914,
-      "sha256": "ae4b28d19f2d517468c5c07c56383cefa97b76d427eef98752c92ffbe39c04ee"
+      "bytes": 149737,
+      "sha256": "1c705dfbf3d50e4486f91d4894c872427d1d729eb1ab60b1d3e765891bcd67ce"
     },
     {
       "nome": "MANUTENCAO.md",
-      "bytes": 33585,
-      "sha256": "49c681151c08de486ebb26d002420503b101b45290ffd91cf386564cdba8a836"
+      "bytes": 35389,
+      "sha256": "929db28139d5098a341c87ed5284876b2ced560c69a691d92acf7491e4c25205"
     },
     {
       "nome": "assets/fonts/Cinzel.ttf",
@@ -142,12 +142,12 @@
     {
       "nome": "package-lock.json",
       "bytes": 41869,
-      "sha256": "324a7544a017e559d1d66c39ce2b768acf3fb8b28756d00f1b60587fd163890c"
+      "sha256": "9b30839ebbbf1288a294c362bfeb37ace421a6d73222eade36bb89f06654669f"
     },
     {
       "nome": "package.json",
       "bytes": 620,
-      "sha256": "c802a47e7690dc081e1c8fd910886fbb2bdcdb9ffd9b2c81888d754047e59f0f"
+      "sha256": "b0bd4f1f0213aca016ee0c676fdf4a96f7b5011d2422c7d2b12fd96a2fa6e503"
     },
     {
       "nome": "requirements.txt",
@@ -241,8 +241,8 @@
     },
     {
       "nome": "src/activities-cards.js",
-      "bytes": 13771,
-      "sha256": "2e588328752a3c3b79fee336864291f97ee06ac79520715e147af67cbc28212d"
+      "bytes": 14147,
+      "sha256": "1c896f154d587838f3f236879100cfc9add4feaea082844e0e07cfb868c6b246"
     },
     {
       "nome": "src/activities-commands.js",
@@ -256,28 +256,43 @@
     },
     {
       "nome": "src/activities-jobs.js",
-      "bytes": 17567,
-      "sha256": "63436b768820a073796635071b405de853ebcab32be52242d67ecdf9d2079274"
+      "bytes": 18100,
+      "sha256": "8794b8f6658705c488ef8de8b09e63b9d04e511e41c160d2377f8d7a8db79b48"
     },
     {
       "nome": "src/activities-service.js",
-      "bytes": 31904,
-      "sha256": "2d25ed91edbd48bbf5a09d700e8b6501ea232c7d87433a025d73c34c76191544"
+      "bytes": 32240,
+      "sha256": "31d2a2e1d561648cd6e6a04aa963a931ffe1c73a0278253ebb0817ac2d23cd67"
     },
     {
       "nome": "src/activity-channels.js",
-      "bytes": 732,
-      "sha256": "5f56fafc02c4deeadd07a7a8c933f64e1efa343ddd2ee8649d9561e0d842410d"
+      "bytes": 795,
+      "sha256": "2b4c23c28b5b00c853a362a5d09fa58abf62027b80d1f45d43dbc580b36977c0"
     },
     {
       "nome": "src/activity-codes.js",
-      "bytes": 5038,
-      "sha256": "2bfee66930187a0ca9c1177048236bc25373c05c624863b23bda05099a67f45d"
+      "bytes": 5191,
+      "sha256": "f27fc4187e9950c1a35bceafff1c2f5876056100bfed643eb079cfedffecca5f"
     },
     {
       "nome": "src/activity-records.js",
       "bytes": 1321,
       "sha256": "a0b9c525d8f07df7f1af9c56b02cf0e7aee2b78caf68889550c081c6a3f8e3b6"
+    },
+    {
+      "nome": "src/adventure-card.js",
+      "bytes": 4037,
+      "sha256": "a5e996a6e7b0cfaf37f7d70e7d6222d72215743aa2a1d9f367e3ee3019c0e10b"
+    },
+    {
+      "nome": "src/adventure-core.js",
+      "bytes": 5302,
+      "sha256": "26711ff31b8bda6663f6625dce5b1107c8475ad736561684de3d7278d86c371c"
+    },
+    {
+      "nome": "src/adventure-service.js",
+      "bytes": 15584,
+      "sha256": "fdee3f0ff4bd1f94326b3536fb36f73c821af434a0ff603746bed42147c22020"
     },
     {
       "nome": "src/agenda-channels.js",
@@ -326,8 +341,8 @@
     },
     {
       "nome": "src/comando/ajuda.js",
-      "bytes": 3725,
-      "sha256": "8d5a0b957813a14f2a63f5796ba249c70dbf90bab7cc2cc2725ada7f955d9a9f"
+      "bytes": 3820,
+      "sha256": "50e114299b5f09b26a0fe2f9f41bbb05a71bbc3f93c138d449a4cb493fa0f59f"
     },
     {
       "nome": "src/comando/alerta.js",
@@ -353,6 +368,11 @@
       "nome": "src/comando/auditoria.js",
       "bytes": 2136,
       "sha256": "dc0a8f3ea3df68cdbb79441589c9f6d7bef62c77be8454b6a01b165088618d28"
+    },
+    {
+      "nome": "src/comando/aventura.js",
+      "bytes": 1177,
+      "sha256": "c526e0ffeb46c766413886b4eaf0a8d93d4797c007299855370850c63b6d963c"
     },
     {
       "nome": "src/comando/boas_vindas.js",
@@ -551,8 +571,8 @@
     },
     {
       "nome": "src/command-visibility.js",
-      "bytes": 1548,
-      "sha256": "38a9797d81f9aafdaac0ef357c00ef564d20072095928288604111e89590a59f"
+      "bytes": 1620,
+      "sha256": "3a7d4a992b0467190a6a7cffdad7eabe024cc41e869cdf430d5ee30d0d5a86d3"
     },
     {
       "nome": "src/commands.js",
@@ -581,8 +601,8 @@
     },
     {
       "nome": "src/data-retention.js",
-      "bytes": 11660,
-      "sha256": "b5f1b20ca6db9f03d575e5df8f6c37da4d09f4cc573624bb8c88933f2cc76178"
+      "bytes": 12009,
+      "sha256": "a99a231f7a57bcfd2dfb5fab2504338e990ae4bc7add3df04581893a6d91e461"
     },
     {
       "nome": "src/database.js",
@@ -616,8 +636,8 @@
     },
     {
       "nome": "src/handlers.js",
-      "bytes": 8241,
-      "sha256": "a75018045b91699b8dc4f16ce2b7b6012074e8a7a16be3c9e14068a1769a8e7d"
+      "bytes": 8591,
+      "sha256": "bf88d088770fa39960875c3b9e9021d9f93b5aa67ad21dd31afc552c4dfc3932"
     },
     {
       "nome": "src/highlight-media.js",
@@ -636,8 +656,8 @@
     },
     {
       "nome": "src/message-templates.js",
-      "bytes": 9536,
-      "sha256": "3c16fdf6783629adb8818ba43e9b14991b7026eaf5c76b9ed775c9ea3df15ee2"
+      "bytes": 9829,
+      "sha256": "dabb6ec67dff43f080f9b2a704e4d05de9bf6d4940d43bbf2160cf213ff17682"
     },
     {
       "nome": "src/music-votes.js",
@@ -706,18 +726,18 @@
     },
     {
       "nome": "src/panel-previews.js",
-      "bytes": 6253,
-      "sha256": "1ab6edff11079d1bcfbf318eebdd946d7c99a37f735cea5cc7bf03e37310feb2"
+      "bytes": 6657,
+      "sha256": "578f20aea8b396dc14e48f619dc1b9e39b7c68a5d4db6b1f940f73a130cb5c15"
     },
     {
       "nome": "src/panel-server.js",
-      "bytes": 31670,
-      "sha256": "39bd104a4c20a48f25f684bba8bac4232fede1ddc4173bbec691020eae93911a"
+      "bytes": 31852,
+      "sha256": "6063105f85d4edaf124714521721e0dc5294b7ef1d667b9fc7f50ab0cb9ba867"
     },
     {
       "nome": "src/panel-settings.js",
-      "bytes": 26059,
-      "sha256": "967e0053e3ebec011240d2212e8604a4ec4ad876b6f072e4ad4cfa89d099de37"
+      "bytes": 26257,
+      "sha256": "6d4d180681ba2fc242df18200cfb8ec45291ceea2092028b734c771b61c44ad1"
     },
     {
       "nome": "src/panel-ui.js",

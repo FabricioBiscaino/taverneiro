@@ -23,6 +23,7 @@ const activityAliases = {
   grupos: 'grupo',
   campeonatos: 'campeonato',
   votacoes: 'votacao',
+  aventuras: 'aventura',
   destaques: 'destaque',
   conquistas: 'conquista',
   livro: 'conquista',

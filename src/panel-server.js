@@ -62,6 +62,7 @@ export function panelRevision(config, settings) {
       ...[...MAIN_CHANNELS].map((key) => 'canais.' + key),
       ...Object.keys(ACTIVITY_CHANNELS).map((key) => 'atividades.canais.' + key),
       'atividades.cargosEquipe',
+      'atividades.aventura.cargosResponsaveis',
       'xp.canaisTexto',
       ...SHARED_FIELDS.filter((field) => field.type === 'enum').map((field) => field.path),
       'auditoria.canais',
@@ -132,6 +133,7 @@ export function applyPanelValues(current, values) {
     } else if (
       [
         'atividades.cargosEquipe',
+        'atividades.aventura.cargosResponsaveis',
         'xp.canaisTexto',
         'auditoria.canais',
         'auditoria.categorias',
@@ -139,7 +141,10 @@ export function applyPanelValues(current, values) {
     ) {
       if (
         !Array.isArray(value) ||
-        value.length > (key === 'atividades.cargosEquipe' ? 10 : 50) ||
+        value.length >
+          (['atividades.cargosEquipe', 'atividades.aventura.cargosResponsaveis'].includes(key)
+            ? 10
+            : 50) ||
         new Set(value).size !== value.length ||
         value.some((id) => typeof id !== 'string' || !/^\d{17,20}$/.test(id))
       )

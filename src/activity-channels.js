@@ -14,5 +14,6 @@ export const ACTIVITY_CHANNELS = {
   aniversarios: '🎂・aniversarios',
   destaques: '🌟・destaques-da-semana',
   votacoes: '🗳️・votacoes-da-taverna',
+  aventuras: '📜・aventuras-esquecidas',
   playlists: '🎵・playlists-da-taverna',
 };

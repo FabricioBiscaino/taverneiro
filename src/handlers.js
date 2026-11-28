@@ -43,6 +43,7 @@ export function createHandlers(client, configStore, state, services, membersEnab
           })),
       );
     }
+    if (activities?.adventures?.recognizes(i)) return activities.adventures.handle(i);
     if (activities?.ticketForms?.recognizes(i)) return activities.ticketForms.handle(i);
     if (activities?.upgrades?.recognizes(i)) return activities.upgrades.handle(i);
     if (!i.isChatInputCommand() && !i.isButton()) return;
@@ -89,6 +90,7 @@ export function createHandlers(client, configStore, state, services, membersEnab
     if (cooldowns.size > OPERATION_DEFAULTS.commandCooldownMaxEntries)
       for (const [id, t] of cooldowns)
         if (Date.now() - t > OPERATION_DEFAULTS.commandCooldownRetentionMs) cooldowns.delete(id);
+    if (activities?.adventures?.wants(i)) return activities.adventures.open(i);
     if (activities?.ticketForms?.wants(i)) return activities.ticketForms.open(i);
     await i.deferReply({ flags: MessageFlags.Ephemeral });
     if (streamers && i.isButton() && i.customId.startsWith('streamer-review:'))

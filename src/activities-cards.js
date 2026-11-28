@@ -1,3 +1,4 @@
+import { adventureCard } from './adventure-card.js';
 import { publicCode } from './activity-codes.js';
 /**
  * Cartões e botões dos módulos de participação.
@@ -19,6 +20,7 @@ export const stamp = (ms) => `<t:${Math.floor(ms / 1000)}:f>`;
 export const mention = (id) => `<@${id}>`;
 const list = (ids) => ids.slice(0, 32).map(mention).join(', ') || 'Nenhum participante confirmado.';
 export const BUTTON_ACTIONS = {
+  aventura: ['indicar','sair'],
   grupo: ['entrar', 'sair', 'encerrar'],
   campeonato: ['entrar', 'sair'],
   agenda: ['sim', 'talvez', 'nao'],
@@ -47,6 +49,7 @@ function buttons(record, specs, disabled = false) {
   return result;
 }
 export function activityCard(r) {
+  if(r.tipo==='aventura') return adventureCard(r);
   let title = '',
     description = '',
     components = [];

@@ -66,6 +66,7 @@ export function retentionPlan(input, now = Date.now()) {
           'campeonato',
           'quiz',
           'votacao',
+          'aventura',
           'destaques',
           'atendimento',
           'playlist',

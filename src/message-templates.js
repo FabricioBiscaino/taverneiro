@@ -15,6 +15,7 @@ const activities = {
   agenda: 'Agenda',
   campeonato: 'Campeonato',
   votacao: 'Votações',
+  aventura: 'Aventuras Esquecidas',
   destaques: 'Destaques',
   quiz: 'Pergunta do quiz',
   livro: 'Conquistas',

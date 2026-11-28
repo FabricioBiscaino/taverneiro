@@ -1,4 +1,4 @@
-# Funções da Taverna — versão 3.3.0
+# Funções da Taverna — versão 3.5.0
 
 Todos os comandos são pedidos na **central do bot**. A resposta pessoal costuma ser privada; cartões para participação são publicados nos canais configurados e atualizados na mesma mensagem. Os membros usam os botões do cartão. Cada registro informa um código, por exemplo `12`, para consultar ou administrar depois.
 
@@ -11,6 +11,7 @@ A preparação reaproveita os canais de texto já configurados e cria os que fal
 | Destino | O que aparece |
 | --- | --- |
 | ⚔️ procura-grupo | Partidas, vagas confirmadas e espera |
+| 📜 aventuras-esquecidas | Indicações, interesse, votação e resultado da rodada |
 | 📅 agenda-da-taverna | Programação e botões de presença |
 | 🛎️ chamar-a-guarda | Instruções e botão para atendimento privado |
 | 🏆 campeonatos-da-taverna | Inscrições e confrontos |
@@ -318,3 +319,10 @@ Não é necessário criar canais adicionais. O quiz explica a resposta no cartã
 | Backups e restauração | Criar, conferir e restaurar cópias locais com confirmação |
 
 A busca abre e destaca configurações. A revisão mostra antes/depois; descartar mantém a última configuração salva. Textos/aparência aplicam sem reiniciar após a atualização do bot; as funções continuam exigindo o reinício indicado. O acesso continua exclusivo a Administrador ou dono da comunidade. Não há novos comandos para essas operações. Os detalhes e limites estão no início do LEIA-ME.
+
+
+## Aventuras Esquecidas
+
+A equipe configura/ativa no painel e usa `/aventura abrir`. Membros indicam com `/aventura indicar jogo:...` ou **Indicar jogo**. No card, selecionam os jogos que têm e aqueles que desejam jogar; essas listas são independentes. A votação oferece um voto por membro, alterável até o prazo. Comandos `/aventura lista` e `/aventura resultado` são consultas privadas; `/aventura retirar [jogo:...]` retira somente sua indicação na etapa inicial.
+
+A equipe usa `/aventura votar` para começar antes do prazo ou desempatar, `/aventura organizar [organizador:@membro]` para preencher o formulário e criar grupo/agenda, e `/aventura encerrar motivo:...` para encerrar a rodada. Apenas uma rodada aberta. Sem login Steam, sem reserva automática de vagas para interessados. O card do grupo é o lugar para garantir a vaga. Os prazos avançam automaticamente enquanto o bot estiver conectado e a função ativa. O LEIA-ME 3.5.0 detalha limites, formulários, pausas e integração.

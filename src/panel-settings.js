@@ -5,6 +5,7 @@
  */
 // Componente independente do armazenamento e do login do painel.
 // O servidor deve fornecer autorização Discord, CSRF e persistência autenticada.
+import { ADVENTURE_DEFAULTS } from './adventure-core.js';
 import { UPGRADE_FIELDS } from './upgrade-panel.js';
 import { validateRows } from './upgrade-settings.js';
 import { commonStreamerRole } from './streamer-settings.js';
@@ -159,6 +160,12 @@ export const PANEL_MODULES = Object.freeze(
       detail: 'Votações com prazo e desempate.',
     },
     {
+      command: 'aventura',
+      label: '📜 Aventuras Esquecidas',
+      channel: 'aventuras',
+      detail: 'Indicações, votação e jogatina com jogos que a comunidade já possui.',
+    },
+    {
       command: 'diagnostico',
       label: '🛠️ Saúde do Taverneiro',
       fixed: true,
@@ -169,9 +176,41 @@ export const PANEL_MODULES = Object.freeze(
 
 active('Geral', 'atividades.ativo');
 for (const module of PANEL_MODULES) {
-  if (!module.fixed) active(module.label, 'atividades.funcoes.' + module.command);
+  if (!module.fixed)
+    active(module.label, 'atividades.funcoes.' + module.command, module.command !== 'aventura');
   if (module.channel) channel(module.label, 'atividades.canais.' + module.channel);
 }
+number(
+  '📜 Aventuras Esquecidas',
+  'atividades.aventura.indicacoesHoras',
+  'Prazo de indicações (horas)',
+  ADVENTURE_DEFAULTS.indicacoesHoras,
+  1,
+  336,
+);
+number(
+  '📜 Aventuras Esquecidas',
+  'atividades.aventura.votacaoHoras',
+  'Prazo de votação (horas)',
+  ADVENTURE_DEFAULTS.votacaoHoras,
+  1,
+  336,
+);
+number(
+  '📜 Aventuras Esquecidas',
+  'atividades.aventura.limitePorMembro',
+  'Indicações por membro',
+  ADVENTURE_DEFAULTS.limitePorMembro,
+  1,
+  5,
+);
+field(
+  '📜 Aventuras Esquecidas',
+  'atividades.aventura.cargosResponsaveis',
+  'Cargos responsáveis (com poderes de moderação)',
+  'roles',
+  [],
+);
 active('🧩 Desafio do Bardo', 'atividades.quiz.ativo');
 field(
   '🧩 Desafio do Bardo',
@@ -481,7 +520,9 @@ export function activityFunctionEnabled(config, name) {
   if (['taverna', 'diagnostico'].includes(name)) return true;
   const module = PANEL_MODULES.find((m) => m.command === name);
   return (
-    !!module && config.atividades?.ativo !== false && config.atividades?.funcoes?.[name] !== false
+    !!module &&
+    config.atividades?.ativo !== false &&
+    (config.atividades?.funcoes?.[name] ?? name !== 'aventura') !== false
   );
 }
 

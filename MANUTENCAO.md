@@ -1,6 +1,6 @@
 # Como entender e ajustar o Taverneiro
 
-Este guia acompanha a versão **3.4.0**. Os arquivos JavaScript foram formatados com indentação de dois espaços, blocos separados e comentários em português. Cada módulo começa explicando sua responsabilidade e os cuidados necessários ao editar.
+Este guia acompanha a versão **3.5.0**. Os arquivos JavaScript foram formatados com indentação de dois espaços, blocos separados e comentários em português. Cada módulo começa explicando sua responsabilidade e os cuidados necessários ao editar.
 
 ## Escolha primeiro o lugar certo para o ajuste
 
@@ -223,3 +223,15 @@ Mantidas dependências, configuração sanitizada, 41 comandos e toda a lógica 
 A rota local de saúde fornece somente versão instalada e identificador aleatório da instância do painel; não revela sessão, estado do Discord ou dados do banco. Demais rotas do atualizador mantêm autenticação, Administrador, origem, CSRF e fila de mutações. Durante a instalação outras gravações ficam bloqueadas. O helper verifica o heartbeat da nova versão se precisa retomar o bot.
 
 As cópias de recuperação ficam fora do código substituído. Não as inclua em ZIPs e não as exponha por HTTP. Recuperação restaura o banco inteiro; preserve sempre uma cópia externa. A versão não remove arquivos legados desconhecidos nem aceita instruções de migração/remoção no manifesto. Mudanças que precisem disso devem ter procedimento manual revisado. O cofre continua vinculado ao usuário Windows; não altere entropy, conta ou identificadores por causa da atualização.
+
+
+## Aventuras Esquecidas — 3.5.0
+
+- `src/comando/aventura.js`: definição do comando principal e ponte ao serviço. Comandos dos membros e de equipe compartilham o comando; autorização real é revalidada na execução.
+- `src/adventure-core.js`: padrões, validações, indicações, seleções, votos e transições sem chamadas externas. IDs dos jogos são monotônicos por rodada; códigos da função usam activity-codes.
+- `src/adventure-card.js`: card público único com seletores e botões reconhecidos; usa modelo atividade_aventura. Contagens e controles não criam inscrições no grupo.
+- `src/adventure-service.js`: autorização com membro atual, rodadas serializadas, origem canônica dos seletores, formulários transitórios pessoais, avanço por prazo e conversão idempotente. Formulários têm limite global de mil e expiração de 15 minutos; não persistem. Ao integrar, conserve origemAventura e convertido com IDs canônicos.
+- Catálogo do painel inclui destino, ativação inicialmente falsa, prazos/limite e cargos responsáveis de moderação. Novos campos mantêm validação explícita em panel-server e panel-settings. Não aceitar caminhos de configuração livres.
+- Jobs e publicação respeitam pausa de função/comando; dados ficam em atividades.registros no SQLite. A retenção de dez dias vale somente após encerramento, sem reiniciar sequências.
+
+A criação de grupo e agenda não cria evento nativo nem reserva vagas dos interessados. Falhas de publicação preservam os vínculos para repetir sem duplicar. Filhos removidos/expurgados não são recriados pela rodada. Não encerre/cancele filhos só porque a rodada foi encerrada. Nenhum trabalho de voz foi acrescentado à auditoria, e a movimentação musical cancelada continua ausente.

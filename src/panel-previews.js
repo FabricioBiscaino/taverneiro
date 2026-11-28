@@ -72,6 +72,7 @@ export async function previewMessage(id, settings) {
           { id: '2', titulo: 'Valheim' },
         ],
         votos: {},
+        fase:'indicacoes',jogos:[{id:'1',titulo:'Terraria',autor:member.id},{id:'2',titulo:'Valheim',autor:member.id}],tenho:{[member.id]:['1']},interessados:{[member.id]:['1']},candidatos:[],
         respostas: {},
         mes: '2026-11',
         itens: [],
@@ -133,7 +134,7 @@ export async function previewMessage(id, settings) {
         card: real.embeds[0].toJSON(),
         botoes: (real.components ?? [])
           .flatMap((row) => (row.toJSON?.() ?? row).components ?? [])
-          .map((c) => c.label),
+          .map((c) => c.label ?? c.placeholder ?? 'Controle demonstrativo'),
         nota: 'Prévia gerada pela função real com dados fictícios. Os botões abaixo são demonstrativos e não executam ações.',
       };
     const variables = {

@@ -1,10 +1,61 @@
-# Taverneiro — versão 3.4.0
+# Taverneiro — versão 3.5.0
 
-Bot em português do Brasil para a Taverna do Norte. Inclui as 17 funções de participação aprovadas, XP com títulos, promoções Steam e Epic Games, música, recepção, despedidas, moderação e auditoria. Biblioteca de Guias não foi incluída.
+Bot em português do Brasil para a Taverna do Norte. Inclui funções de participação, XP com títulos, promoções Steam e Epic Games, música, recepção, despedidas, moderação e auditoria. Biblioteca de Guias não foi incluída.
 
 Os dados agora ficam em SQLite. O token e o Client Secret são criptografados pelo Windows dentro desse banco. O painel exige login no Discord e a permissão **Administrador na Taverna do Norte**, independentemente do nome do cargo. O dono do servidor também tem acesso. Gerenciar servidor sozinho não libera o painel.
 
 As alterações estão organizadas da versão mais recente para a mais antiga. As instruções de instalação, permissões, painel, backups e migração estão reunidas em **Orientações gerais**, ao final.
+
+## Versão 3.5.0 — Aventuras Esquecidas
+
+Uma função para escolher, em comunidade, jogos que os membros já possuem e deixaram na biblioteca. Cadastro manual: não solicita login Steam, lista privada da biblioteca nem credenciais. Uma rodada aberta por vez. O card público é editado ao longo das etapas, sem uma nova mensagem para cada participação.
+
+### Ativar e preparar
+
+1. Instale a atualização com bot/painel parados e backup externo, preservando **data, runtime.json e config.json**. Use `atualizacao-completa-2.x-para-3.5.0.zip`; do zero, `taverneiro-v3.5.0-completo.zip`.
+2. No painel → **Aventuras Esquecidas**, selecione um canal público de texto e habilite a função. Ela começa pausada em instalações existentes até a equipe configurar o destino. Se quiser criar os canais pelo bot, um responsável com Gerenciar servidor usa `/taverna preparar`; o novo destino é **📜・aventuras-esquecidas**. Também pode selecionar `/taverna canal modulo:aventuras canal:...`.
+3. Configure prazo de indicações e de votação, cada um entre **1 e 336 horas**. Padrões: **72 horas** e **48 horas**. Cada membro pode indicar de **1 a 5 jogos** (padrão **2**), com até **10 jogos diferentes por rodada**. Os prazos e o limite por membro são registrados na abertura e valem para essa rodada; editar o painel muda as próximas.
+4. Escolha, opcionalmente, cargos responsáveis que já tenham poderes de moderação. Gerenciar servidor e os cargos da equipe geral também gerem rodadas. Administrador continua necessário para acessar o painel. Membros comuns podem indicar, retirar suas indicações, consultar e participar dos seletores, mas não abrir, organizar ou encerrar rodadas.
+5. Ative/configure também **Formar Grupo** e **Agenda** se quiser transformar o resultado em uma jogatina. Salve e reinicie quando indicado para registrar `/aventura`.
+
+### Comandos e participação
+
+Todos os comandos ficam na central do bot; respostas pessoais são privadas. Os botões e seletores funcionam no card público vinculado ao registro, mesmo fora da central.
+
+| Quem | Comando | O que faz |
+| --- | --- | --- |
+| Membro | `/aventura indicar jogo:Terraria` | Indica um jogo que possui; marca automaticamente Tenho, sem marcar interesse |
+| Membro | `/aventura lista` | Consulta jogos, etapa, prazo e contagens |
+| Membro | `/aventura retirar [jogo:...]` | Retira sua indicação enquanto as indicações estiverem abertas; informe jogo se indicou mais de um |
+| Membro | `/aventura resultado` | Consulta o resultado e os links da jogatina |
+| Equipe | `/aventura abrir` | Inicia uma rodada com os prazos do painel |
+| Equipe | `/aventura votar` | Encerra indicações e abre a votação; após empate ou nenhum voto, abre outra votação |
+| Equipe | `/aventura organizar [organizador:@membro]` | Abre formulário de horário de Brasília, vagas, duração e detalhes |
+| Equipe | `/aventura encerrar motivo:...` | Encerra a rodada e mantém o resultado no mesmo card |
+
+O card oferece **Jogos que tenho** e **Jogos que quero jogar**, com seleção de vários jogos; limpar a seleção remove suas escolhas. **Escolher meu voto** aparece na votação: um voto por pessoa, substituível até o prazo. **Indicar jogo** abre um formulário. **Retirar meu interesse** remove somente o interesse em jogar, preservando Tenho e o voto. Jogos repetidos são rejeitados, inclusive variações simples de maiúsculas/acentos. Retirar uma indicação elimina suas referências, sem reutilizar o identificador do jogo.
+
+### Prazos, resultados e jogatina
+
+O bot confere as etapas a cada ciclo de aproximadamente **30 segundos** enquanto conectado e com a função ativa. No prazo, passa de indicações para votação e, depois, para resultado. Um comando recebido depois do prazo também confere a transição. Sem indicações, cancela a rodada com motivo. Com apenas um jogo, escolhe esse jogo sem inventar votos. Empate ou nenhum voto não gera escolha aleatória: a equipe abre nova votação; no empate, participam somente os empatados.
+
+**Interesse não reserva vaga.** Ao organizar, o formulário recebe data/hora `AAAA-MM-DD HH:MM` em Brasília, entre um minuto e 365 dias no futuro, **2–32 vagas**, **1–24 horas** na agenda e detalhes opcionais. O organizador precisa ser um membro humano que concluiu a triagem e não esteja em tempo de espera. Se não informado no comando, quem organiza assume essa função.
+
+São criados um **grupo**, com somente o organizador confirmado inicialmente, e uma **atividade na agenda**, sem confirmações herdadas. Os interessados entram pelo card do grupo e confirmam presença na agenda. Esta conversão cria cartões; não cria evento nativo do Discord, palco ou sala de voz diretamente. As regras de voz, lista de espera e lembretes do grupo continuam sendo as existentes.
+
+Repetir a organização ou retomar após falha de publicação reutiliza os registros vinculados, sem duplicar nem reagendar o que já foi criado. Se um deles foi removido/expurgado, não o recria: use os comandos próprios para preparar outra partida. Encerrar a rodada não encerra ou cancela automaticamente o grupo e a agenda. Abra uma nova rodada quando a anterior estiver encerrada.
+
+### Persistência, pausa e aparência
+
+Rodadas, escolhas, votos, prazos, vínculos e contadores numéricos próprios são salvos no store `atividades` do SQLite. Códigos de Aventuras Esquecidas são independentes das demais funções. Rodadas encerradas entram no expurgo de históricos após dez dias, respeitando registros pendentes de publicação; contadores continuam sem reutilizar números.
+
+Formulários são pessoais, expiram em **15 minutos**, são consumidos uma vez e deixam de valer após reinício. Abrir um novo formulário invalida o anterior do mesmo usuário. Alteração de etapa/resultado ou substituição do card pode exigir abrir outro. Não são salvos como formulário pendente no banco.
+
+Desativar a função ou o comando interrompe participação, publicações e transições automáticas, preservando os dados. Ao reativar, prazos vencidos são conferidos; uma votação iniciada nessa retomada recebe seu prazo completo. Configurações das funções exigem reinício como nas demais seções do painel.
+
+Em **Mensagens e aparência → Aventuras Esquecidas**, edite título, texto e rodapé usando `{conteudo}` para manter os dados da rodada, ou substituições literais. A prévia usa dados fictícios. Seletores, IDs, votos e permissões continuam controlados pelo bot.
+
+**Compatibilidade:** 42 comandos principais. Os 41 anteriores foram preservados, com a nova opção `aventuras` em `/taverna canal`. Dependências e configuração privada preservadas. Nenhum bot real ou canal do servidor foi alterado durante a manutenção.
 
 ## Versão 3.4.0 — Atualizador pelo GitHub
 

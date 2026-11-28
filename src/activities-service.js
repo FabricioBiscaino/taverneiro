@@ -1,3 +1,4 @@
+import { AdventureService } from './adventure-service.js';
 import { TicketForms } from './ticket-forms.js';
 import {
   migrateActivityCodes,
@@ -48,7 +49,9 @@ export function migrateActivities(config, defaults = {}) {
     ...structuredClone(ACTIVITY_DEFAULTS),
     ...old,
     funcoes: {
-      ...Object.fromEntries(PANEL_MODULES.filter((m) => !m.fixed).map((m) => [m.command, true])),
+      ...Object.fromEntries(
+        PANEL_MODULES.filter((m) => !m.fixed).map((m) => [m.command, m.command !== 'aventura']),
+      ),
       ...old.funcoes,
     },
     canais: { ...defaults.canais, ...old.canais },
@@ -135,6 +138,7 @@ export class ActivitiesService {
     migrateActivities(this.configStore.data);
     this.upgrades = new CommunityUpgrades(this);
     this.ticketForms = new TicketForms(this);
+    this.adventures = new AdventureService(this);
     client.on(Events.GuildMemberRemove, (member) => {
       if (member.guild.id !== this.config.guildId) return;
       this.track(
@@ -363,6 +367,7 @@ export class ActivitiesService {
         );
   }
   async publish(record, module = null, { existingOnly = false } = {}) {
+    if (record.tipo === 'aventura' && !this.adventures.enabled()) return null;
     if (record.tipo === 'quiz') return publishQuizCard(this, record);
     return this.lock('publicar:' + record.id, async () => {
       if (!activityCommandEnabled(this.config, record.tipo)) return null;
@@ -405,6 +410,7 @@ export class ActivitiesService {
               campeonato: 'campeonatos',
               agenda: 'agenda',
               votacao: 'votacoes',
+              aventura: 'aventuras',
               destaques: 'destaques',
               quiz: 'quiz',
               painel_atendimento: 'atendimento',
@@ -722,6 +728,7 @@ export class ActivitiesService {
       i.channel?.permissionsFor(i.member)?.has(P.ViewChannel),
       'Você precisa ter acesso ao canal do cartão.',
     );
+    if (tipo === 'aventura') return this.adventures.button(i, r, action);
     if (tipo === 'painel_atendimento')
       return this.lock('atendimento:' + i.user.id, () => this.privateTicket(i));
     if (tipo === 'atendimento') {

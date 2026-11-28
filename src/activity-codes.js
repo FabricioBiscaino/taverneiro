@@ -19,6 +19,7 @@ const recordTypes = new Set([
   'campeonato',
   'quiz',
   'votacao',
+  'aventura',
   'destaques',
   'atendimento',
 ]);
