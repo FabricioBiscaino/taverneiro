@@ -35,7 +35,7 @@ Todos os comandos ficam na central do bot; respostas pessoais são privadas. Os 
 
 O card oferece **Jogos que tenho** e **Jogos que quero jogar**, com seleção de vários jogos; limpar a seleção remove suas escolhas. **Escolher meu voto** aparece na votação: um voto por pessoa, substituível até o prazo. **Indicar jogo** abre um formulário. **Retirar meu interesse** remove somente o interesse em jogar, preservando Tenho e o voto. Jogos repetidos são rejeitados, inclusive variações simples de maiúsculas/acentos. Retirar uma indicação elimina suas referências, sem reutilizar o identificador do jogo.
 
-### Prazos, resultados e jogatina
+### Prazos, resultado e jogatina
 
 O bot confere as etapas a cada ciclo de aproximadamente **30 segundos** enquanto conectado e com a função ativa. No prazo, passa de indicações para votação e, depois, para resultado. Um comando recebido depois do prazo também confere a transição. Sem indicações, cancela a rodada com motivo. Com apenas um jogo, escolhe esse jogo sem inventar votos. Empate ou nenhum voto não gera escolha aleatória: a equipe abre nova votação; no empate, participam somente os empatados.
 
