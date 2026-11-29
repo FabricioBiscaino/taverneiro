@@ -18,7 +18,7 @@ Uma função para escolher, em comunidade, jogos que os membros já possuem e de
 4. Escolha, opcionalmente, cargos responsáveis que já tenham poderes de moderação. Gerenciar servidor e os cargos da equipe geral também gerem rodadas. Administrador continua necessário para acessar o painel. Membros comuns podem indicar, retirar suas indicações, consultar e participar dos seletores, mas não abrir, organizar ou encerrar rodadas.
 5. Ative/configure também **Formar Grupo** e **Agenda** se quiser transformar o resultado em uma jogatina. Salve e reinicie quando indicado para registrar `/aventura`.
 
-### Comandos e participação
+### Comando e participação
 
 Todos os comandos ficam na central do bot; respostas pessoais são privadas. Os botões e seletores funcionam no card público vinculado ao registro, mesmo fora da central.
 
@@ -35,7 +35,7 @@ Todos os comandos ficam na central do bot; respostas pessoais são privadas. Os 
 
 O card oferece **Jogos que tenho** e **Jogos que quero jogar**, com seleção de vários jogos; limpar a seleção remove suas escolhas. **Escolher meu voto** aparece na votação: um voto por pessoa, substituível até o prazo. **Indicar jogo** abre um formulário. **Retirar meu interesse** remove somente o interesse em jogar, preservando Tenho e o voto. Jogos repetidos são rejeitados, inclusive variações simples de maiúsculas/acentos. Retirar uma indicação elimina suas referências, sem reutilizar o identificador do jogo.
 
-### Prazos, resultado e jogatina
+### Prazos, resultados e jogatina
 
 O bot confere as etapas a cada ciclo de aproximadamente **30 segundos** enquanto conectado e com a função ativa. No prazo, passa de indicações para votação e, depois, para resultado. Um comando recebido depois do prazo também confere a transição. Sem indicações, cancela a rodada com motivo. Com apenas um jogo, escolhe esse jogo sem inventar votos. Empate ou nenhum voto não gera escolha aleatória: a equipe abre nova votação; no empate, participam somente os empatados.
 
