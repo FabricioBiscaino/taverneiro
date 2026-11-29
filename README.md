@@ -21,7 +21,7 @@ Publique versões estáveis com tag `vX.Y.Z`, pacote oficial de atualização co
 
 ## Manutenção
 
-[Mapa do código e segurança](MANUTENCAO.md) · [Guia de funções](GUIA-DE-FUNCOES.md)
+[Guia de funções](GUIA-DE-FUNCOES.md)
 
 A publicação no GitHub não instala o bot na hospedagem. Nunca use o bot real para executar testes de manutenção.
 
