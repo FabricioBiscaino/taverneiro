@@ -6,7 +6,7 @@ Bot em português para a comunidade **Taverna do Norte**, com painel exclusivo d
 
 ## Instalação e atualização
 
-Consulte [LEIA-ME.md](LEIA-ME.md) para instalação, permissões e configuração. Baixe os pacotes prontos em [Releases](https://github.com/ElorinDev/taverneiro/releases/latest).
+Consulte [LEIA-ME.md](LEIA-ME.md) para instalação, permissões e configuração. Baixe os pacotes prontos em [Releases](https://github.com/FabricioDBA/taverneiro/releases/latest).
 
 - Instalação existente: use o ZIP `atualizacao-completa-2.x-para-3.5.0.zip` com bot e painel parados, backup externo e preservando **data, runtime.json e config.json**.
 - Primeira instalação: use `taverneiro-v3.5.0-completo.zip`.
@@ -15,7 +15,7 @@ Consulte [LEIA-ME.md](LEIA-ME.md) para instalação, permissões e configuraçã
 
 ## Atualizador do painel
 
-Após instalar a versão 3.5.0, abra **Atualizações** e configure `ElorinDev/taverneiro`. Repositório privado exige token refinado restrito a este repositório, com **Contents: Read-only**. Consultas automáticas só avisam; a instalação exige revisão e confirmação.
+Após instalar a versão 3.5.0, abra **Atualizações** e configure `FabricioDBA/taverneiro`. Repositório privado exige token refinado restrito a este repositório, com **Contents: Read-only**. Consultas automáticas só avisam; a instalação exige revisão e confirmação.
 
 Publique versões estáveis com tag `vX.Y.Z`, pacote oficial de atualização com manifesto e anexo no formato `atualizacao-completa-2.x-para-X.Y.Z.zip`. ZIPs automáticos de código-fonte não são pacotes de atualização. Não renomeie o pacote oficial.
 
