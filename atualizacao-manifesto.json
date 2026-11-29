@@ -131,8 +131,8 @@
     },
     {
       "nome": "logo.png",
-      "bytes": 1081745,
-      "sha256": "23dc46b4ddcc23233ae33534322301a544746a24d9ac6dddd6da61c07aa612fc"
+      "bytes": 2676550,
+      "sha256": "8bc358eecbe2d03c8abda6c2bca9999dc400613ebee0fd561928409c13fdbe9d"
     },
     {
       "nome": "package-lock.json",
