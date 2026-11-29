@@ -1,4 +1,4 @@
-# Taverneiro — versão 3.5.0 -teste
+# Taverneiro — versão 3.5.0
 
 Bot em português do Brasil para a Taverna do Norte. Inclui funções de participação, XP com títulos, promoções Steam e Epic Games, música, recepção, despedidas, moderação e auditoria. Biblioteca de Guias não foi incluída.
 
