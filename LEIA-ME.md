@@ -18,7 +18,7 @@ Uma função para escolher, em comunidade, jogos que os membros já possuem e de
 4. Escolha, opcionalmente, cargos responsáveis que já tenham poderes de moderação. Gerenciar servidor e os cargos da equipe geral também gerem rodadas. Administrador continua necessário para acessar o painel. Membros comuns podem indicar, retirar suas indicações, consultar e participar dos seletores, mas não abrir, organizar ou encerrar rodadas.
 5. Ative/configure também **Formar Grupo** e **Agenda** se quiser transformar o resultado em uma jogatina. Salve e reinicie quando indicado para registrar `/aventura`.
 
-### Comando e participação
+### Comandos e participação
 
 Todos os comandos ficam na central do bot; respostas pessoais são privadas. Os botões e seletores funcionam no card público vinculado ao registro, mesmo fora da central.
 
