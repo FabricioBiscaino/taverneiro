@@ -38,6 +38,9 @@ export function buildPackage(root = process.cwd()) {
     'DISCLOUD.md',
   ])
     add(name);
+  // O processamento inicial da hospedagem pode remover package-lock.json.
+  // A imagem restaura os mesmos bytes para manter npm ci reproduzível.
+  files.set('assets/discloud/npm-lock.json', files.get('package-lock.json'));
   const version = JSON.parse(files.get('package.json')).version;
   const manifest = {
     schema: 1,
@@ -57,6 +60,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   mkdirSync('work', { recursive: true });
   const output = resolve('work', 'taverneiro-discloud-v' + version + '.zip');
   writeFileSync(output, bytes);
+  mkdirSync('assets/discloud', { recursive: true });
+  writeFileSync('assets/discloud/npm-lock.json', readFileSync('package-lock.json'));
   writeFileSync(tools.MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
   console.log('Pacote público preparado: ' + output + ' (sem banco e sem credenciais).');
 }

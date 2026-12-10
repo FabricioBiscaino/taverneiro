@@ -18,6 +18,8 @@ npm.cmd run package:discloud
 
 Envie `work/taverneiro-discloud-v3.5.1.zip` como site, usando `Dockerfile` e 1024 MB. O pacote contém somente código e exemplos. Não contém `config.json`, `runtime.json`, banco, backups, credenciais ou dependências do Windows.
 
+O empacotador também gera `assets/discloud/npm-lock.json`, cópia exata do lockfile, que o Docker restaura antes de executar `npm ci`. Isso mantém as versões fixadas mesmo quando o processamento inicial da hospedagem remove o `package-lock.json` da raiz. Gere o pacote sempre que alterar dependências.
+
 ## Migrar a instalação atual
 
 1. Durante a preparação, mantenha o bot antigo funcionando. Gere um backup consistente pelo painel de origem; não copie um SQLite aberto e esqueça seus arquivos WAL.

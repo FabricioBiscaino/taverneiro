@@ -306,6 +306,10 @@ test('pacote Discloud possui manifesto próprio e exclui dados e credenciais', (
     );
   assert.equal(parsed.files.has('Dockerfile'), true);
   assert.equal(parsed.files.has('scripts/discloud/supervisor.js'), true);
+  assert.deepEqual(
+    parsed.files.get('assets/discloud/npm-lock.json'),
+    parsed.files.get('package-lock.json'),
+  );
 });
 
 for (const scenario of [

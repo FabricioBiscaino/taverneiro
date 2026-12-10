@@ -762,8 +762,8 @@
     },
     {
       "nome": "scripts/discloud/package.js",
-      "bytes": 2149,
-      "sha256": "647b16c1d4d8ca43c06e49e7fbe0afe79527b5abc5c9130c779614de08138154"
+      "bytes": 2513,
+      "sha256": "ad10e752834f075ef088d177aa2f8b00601ae717fce4607229166227f12fae6a"
     },
     {
       "nome": "scripts/discloud/service.js",
@@ -967,8 +967,8 @@
     },
     {
       "nome": "Dockerfile",
-      "bytes": 792,
-      "sha256": "8982af9c4477c63f57ec7dd84dcef685d54fd84b610c18a064b6db4574dbc4d0"
+      "bytes": 847,
+      "sha256": "65a8292e4685ff4412197f2619fc3728c453c8752caab704fe13b7b8b4f5b685"
     },
     {
       "nome": ".dockerignore",
@@ -987,8 +987,13 @@
     },
     {
       "nome": "DISCLOUD.md",
-      "bytes": 4803,
-      "sha256": "468a5543eaaceb0cd90f2ed7959e92cea93cd7f0fe9bc079a000eabf331850af"
+      "bytes": 5110,
+      "sha256": "13e9a456e6f6f63cc9ea350d32878b865f894328a289138903aa82b4f5586711"
+    },
+    {
+      "nome": "assets/discloud/npm-lock.json",
+      "bytes": 41869,
+      "sha256": "99795738d5d7829dc6a6dddcdf515478f351e0f3a4859fe773c733ab41504f86"
     }
   ]
 }
