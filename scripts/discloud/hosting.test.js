@@ -1,0 +1,307 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  mkdtempSync,
+  mkdirSync,
+  copyFileSync,
+  existsSync,
+  unlinkSync,
+  readFileSync,
+} from 'node:fs';
+import { resolve, join } from 'node:path';
+import { request } from 'node:http';
+import { once } from 'node:events';
+import { DatabaseSync } from 'node:sqlite';
+import { prepareRuntime, importOnce, inspectDatabase, ensureKey } from './bootstrap.js';
+import { preserveStores } from './validation.js';
+import { buildPackage } from './package.js';
+import { PanelAuth, PanelAuthError, administrator } from '../../src/panel-auth.js';
+import { createPanelServer } from '../../src/panel-server.js';
+import tools from '../atualizador-pacote.cjs';
+
+mkdirSync('work', { recursive: true });
+function directory() {
+  return mkdtempSync(resolve('work', 'discloud-test-'));
+}
+function setup(extra = {}) {
+  const root = directory(),
+    home = join(root, 'volume', 'data');
+  copyFileSync('config.example.json', join(root, 'config.example.json'));
+  const env = {
+    DATA_DIR: home,
+    TAVERNA_REQUIRE_IMPORT: '0',
+    DISCORD_APPLICATION_ID: '111111111111111111',
+    DISCORD_GUILD_ID: '222222222222222222',
+    DISCORD_TOKEN: 'synthetic-token',
+    ...extra,
+  };
+  const result = prepareRuntime({ root, env, volumeRoot: root, checkMount: false });
+  return { root, home, env, ...result };
+}
+test('primeira implantação exige importação e não cria banco vazio', () => {
+  const root = directory(),
+    home = join(root, 'data');
+  assert.throws(
+    () => prepareRuntime({ root, env: { DATA_DIR: home }, volumeRoot: root, checkMount: false }),
+    /Aguardando o backup/,
+  );
+  assert.equal(existsSync(join(home, 'taverna.sqlite')), false);
+});
+test('cofre Linux preserva a mesma chave e dados após reinício', () => {
+  const f = setup();
+  const firstKey = readFileSync(join(f.home, 'chave-cofre.key'), 'utf8');
+  f.runtime.database.store('xp', { membros: { exemplo: { pontos: 71 } } });
+  f.runtime.database.close();
+  const reopened = prepareRuntime({
+    root: f.root,
+    env: f.env,
+    volumeRoot: f.root,
+    checkMount: false,
+  });
+  assert.equal(reopened.runtime.vault.get('bot_token'), 'synthetic-token');
+  assert.equal(readFileSync(join(f.home, 'chave-cofre.key'), 'utf8'), firstKey);
+  assert.equal(reopened.runtime.database.store('xp', {}).data.membros.exemplo.pontos, 71);
+  reopened.runtime.database.close();
+});
+test('perda da chave AES existente bloqueia a inicialização', () => {
+  const f = setup();
+  f.runtime.database.close();
+  unlinkSync(join(f.home, 'chave-cofre.key'));
+  assert.throws(
+    () => ensureKey(f.home, {}, inspectDatabase(join(f.home, 'taverna.sqlite'))),
+    /Preserve a chave/,
+  );
+});
+test('alteração privada no painel persiste; mudança explícita no ambiente atualiza o cofre', () => {
+  const f = setup();
+  f.runtime.vault.set('bot_token', 'synthetic-panel-change');
+  f.runtime.database.close();
+  let current = prepareRuntime({ root: f.root, env: f.env, volumeRoot: f.root, checkMount: false });
+  assert.equal(current.runtime.vault.get('bot_token'), 'synthetic-panel-change');
+  current.runtime.database.close();
+  current = prepareRuntime({
+    root: f.root,
+    env: { ...f.env, DISCORD_TOKEN: 'synthetic-env-change' },
+    volumeRoot: f.root,
+    checkMount: false,
+  });
+  assert.equal(current.runtime.vault.get('bot_token'), 'synthetic-env-change');
+  current.runtime.database.close();
+});
+test('migração de cofre Windows exige recadastro privado antes de abrir o painel', () => {
+  const f = setup();
+  f.runtime.database.db
+    .prepare("UPDATE secrets SET provider='windows-dpapi-current-user' WHERE name='bot_token'")
+    .run();
+  f.runtime.database.close();
+  const env = { ...f.env };
+  delete env.DISCORD_TOKEN;
+  assert.throws(
+    () => prepareRuntime({ root: f.root, env, volumeRoot: f.root, checkMount: false }),
+    /DISCORD_TOKEN/,
+  );
+  const result = prepareRuntime({
+    root: f.root,
+    env: f.env,
+    volumeRoot: f.root,
+    checkMount: false,
+  });
+  assert.equal(result.runtime.vault.get('bot_token'), 'synthetic-token');
+  result.runtime.database.close();
+});
+test('um backup de outra comunidade não é reatribuído silenciosamente', () => {
+  const f = setup();
+  f.runtime.database.store('config', { guildId: f.env.DISCORD_GUILD_ID });
+  f.runtime.database.close();
+  assert.throws(
+    () =>
+      prepareRuntime({
+        root: f.root,
+        env: { ...f.env, DISCORD_GUILD_ID: '333333333333333333' },
+        volumeRoot: f.root,
+        checkMount: false,
+      }),
+    /outro servidor/,
+  );
+});
+test('importação preserva stores e não substitui banco já existente', async () => {
+  const f = setup();
+  f.runtime.database.store('xp', { pontos: 123 });
+  const source = await f.runtime.database.backup(join(f.home, 'backups'), { force: true });
+  f.runtime.database.close();
+  const dest = directory();
+  importOnce(dest, source);
+  assert.deepEqual(
+    inspectDatabase(source).stores,
+    inspectDatabase(join(dest, 'taverna.sqlite')).stores,
+  );
+  assert.doesNotThrow(() => importOnce(dest, source));
+  const existing = directory();
+  copyFileSync(source, join(existing, 'taverna.sqlite'));
+  assert.throws(() => importOnce(existing, source), /não irá substituí/);
+});
+test('validação antes da ativação detecta perda de XP e permite novos campos', () => {
+  const f = setup();
+  f.runtime.database.store('xp', { membros: { a: { pontos: 500 } } });
+  f.runtime.database.close();
+  const before = join(f.home, 'before.sqlite');
+  copyFileSync(join(f.home, 'taverna.sqlite'), before);
+  const db = new DatabaseSync(join(f.home, 'taverna.sqlite'));
+  db.prepare('UPDATE stores SET value=? WHERE name=?').run(
+    JSON.stringify({ membros: { a: { pontos: 500 } }, novaOpcao: true }),
+    'xp',
+  );
+  assert.doesNotThrow(() => preserveStores(before, join(f.home, 'taverna.sqlite')));
+  db.prepare('UPDATE stores SET value=? WHERE name=?').run(
+    JSON.stringify({ membros: { a: { pontos: 0 } } }),
+    'xp',
+  );
+  assert.throws(() => preserveStores(before, join(f.home, 'taverna.sqlite')), /não preservados/);
+  db.close();
+});
+test('permissão Administrador é conferida, sem confiar no nome do cargo', () => {
+  const guild = {
+    owner_id: 'owner',
+    roles: [
+      { id: 'gerente', permissions: '32' },
+      { id: 'admin', permissions: '8' },
+    ],
+  };
+  assert.equal(administrator(guild, { user: { id: 'user' }, roles: ['gerente'] }, 'user'), false);
+  assert.equal(administrator(guild, { user: { id: 'user' }, roles: ['admin'] }, 'user'), true);
+  assert.equal(administrator(guild, { user: { id: 'owner' }, roles: [] }, 'owner'), true);
+});
+test('OAuth público mantém state, PKCE e cookies Secure', async () => {
+  const auth = new PanelAuth({
+    vault: { has: () => true, get: () => 'synthetic-token' },
+    applicationId: '111111111111111111',
+    guildId: '222222222222222222',
+    origin: 'https://taverneiro.discloud.app',
+    fetcher: async () =>
+      Response.json({
+        access_token: 'synthetic-access',
+        token_type: 'Bearer',
+        scope: 'identify',
+        expires_in: 1200,
+      }),
+  });
+  const flow = auth.begin(),
+    url = new URL(flow.url),
+    state = url.searchParams.get('state');
+  assert.equal(
+    url.searchParams.get('redirect_uri'),
+    'https://taverneiro.discloud.app/oauth/callback',
+  );
+  assert.equal(url.searchParams.get('code_challenge_method'), 'S256');
+  assert.match(flow.cookie, /; Secure/);
+  auth.api = async (path) =>
+    path === '/users/@me'
+      ? { id: 'user', bot: false }
+      : path.includes('/members/')
+        ? { user: { id: 'user' }, roles: ['admin'] }
+        : { owner_id: 'owner', roles: [{ id: 'admin', permissions: '8' }] };
+  const result = await auth.callback(
+    new URL('https://taverneiro.discloud.app/oauth/callback?state=' + state + '&code=fake'),
+    flow.cookie.split(';')[0],
+  );
+  assert.ok(result.cookies.every((c) => c.includes('; Secure')));
+  await assert.rejects(
+    auth.callback(
+      new URL('https://taverneiro.discloud.app/oauth/callback?state=' + state + '&code=fake'),
+      flow.cookie,
+    ),
+    /expirou/,
+  );
+});
+async function panelRequest(server, host, path = '/', options = {}) {
+  return new Promise((done, reject) => {
+    const req = request(
+      {
+        hostname: '127.0.0.1',
+        port: server.address().port,
+        path,
+        headers: { Host: host, ...options.headers },
+        method: options.method || 'GET',
+      },
+      (res) => {
+        let body = '';
+        res.on('data', (c) => (body += c));
+        res.on('end', () => done({ status: res.statusCode, body }));
+      },
+    );
+    req.on('error', reject);
+    req.end();
+  });
+}
+test('painel público rejeita Host alheio e escrita sem origem/CSRF', async () => {
+  const updater = { maintenance: () => false, check: async () => {} },
+    auth = { require: async () => ({ user: { id: 'admin' }, csrf: 'test-csrf' }) };
+  const { server } = createPanelServer({
+    runtime: {},
+    defaults: {},
+    publicOrigin: 'https://taverneiro.discloud.app',
+    auth,
+    updateService: updater,
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  try {
+    assert.equal((await panelRequest(server, 'evil.invalid', '/api/saude-painel')).status, 403);
+    assert.equal(
+      (await panelRequest(server, 'taverneiro.discloud.app', '/api/saude-painel')).status,
+      200,
+    );
+    assert.equal(
+      (
+        await panelRequest(server, 'taverneiro.discloud.app', '/api/parar', {
+          method: 'POST',
+          headers: { Origin: 'https://evil.invalid', 'x-taverna-csrf': 'test-csrf' },
+        })
+      ).status,
+      403,
+    );
+    assert.equal(
+      (
+        await panelRequest(server, 'taverneiro.discloud.app', '/api/parar', {
+          method: 'POST',
+          headers: { Origin: 'https://taverneiro.discloud.app' },
+        })
+      ).status,
+      403,
+    );
+  } finally {
+    await new Promise((r) => server.close(r));
+  }
+});
+test('modo de validação expõe saúde, mantendo operações em manutenção', async () => {
+  const { server } = createPanelServer({
+    runtime: {},
+    defaults: {},
+    auth: {},
+    publicOrigin: 'https://taverneiro.discloud.app',
+    maintenance: () => true,
+    updateService: { maintenance: () => false, check: async () => {} },
+  });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  try {
+    assert.equal((await panelRequest(server, 'taverneiro.discloud.app')).status, 503);
+    assert.equal(
+      (await panelRequest(server, 'taverneiro.discloud.app', '/api/saude-painel')).status,
+      200,
+    );
+  } finally {
+    await new Promise((r) => server.close(r));
+  }
+});
+test('pacote Discloud possui manifesto próprio e exclui dados e credenciais', () => {
+  const p = buildPackage();
+  const parsed = tools.validatePackage(p.bytes, p.version, p.version);
+  assert.equal(parsed.manifest.distribuicao, 'discloud');
+  for (const name of parsed.files.keys())
+    assert.ok(
+      !/(^|\/)(?:data|work|node_modules|config\.json|runtime\.json|\.env)(?:\/|$)/.test(name),
+    );
+  assert.equal(parsed.files.has('Dockerfile'), true);
+  assert.equal(parsed.files.has('scripts/discloud/supervisor.js'), true);
+});

@@ -17,3 +17,5 @@
 .teste-escrita-atualizador-*
 *.upd-*
 *.tmp-*
+/work/
+/.venv/

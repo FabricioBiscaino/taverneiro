@@ -64,12 +64,19 @@ function allowed(name) {
       'package.json',
       'package-lock.json',
       'LEIA-ME.md',
+      'README.md',
       'MANUTENCAO.md',
       'GUIA-DE-FUNCOES.md',
       'requirements.txt',
       'logo.png',
       '.prettierrc.json',
       '.prettierignore',
+      '.env.example',
+      'Dockerfile',
+      '.dockerignore',
+      'discloud.config',
+      'config.example.json',
+      'DISCLOUD.md',
     ].includes(name)
   )
     return true;
@@ -196,7 +203,15 @@ function validatePackage(bytes, expectedVersion, currentVersion) {
     manifest?.schema !== 1 ||
     Object.keys(manifest).some(
       (k) =>
-        !['schema', 'versao', 'minimoAtualizador', 'nodeMajor', 'arquivos', 'remover'].includes(k),
+        ![
+          'schema',
+          'versao',
+          'minimoAtualizador',
+          'nodeMajor',
+          'arquivos',
+          'remover',
+          'distribuicao',
+        ].includes(k),
     ) ||
     manifest.versao !== expectedVersion ||
     compare(manifest.minimoAtualizador ?? '3.4.0', currentVersion) > 0 ||
@@ -224,6 +239,13 @@ function validatePackage(bytes, expectedVersion, currentVersion) {
   }
   for (const required of ['package.json', 'package-lock.json', 'src/index.js', 'scripts/painel.js'])
     if (!files.has(required)) throw Error('Confira o pacote: faltam arquivos essenciais.');
+  if (manifest.distribuicao === 'discloud')
+    for (const required of [
+      'scripts/discloud/supervisor.js',
+      'scripts/discloud/service.js',
+      'scripts/discloud/bootstrap.js',
+    ])
+      if (!files.has(required)) throw Error('Confira o pacote: falta o supervisor da Discloud.');
   let pkg, lock;
   try {
     pkg = JSON.parse(files.get('package.json'));

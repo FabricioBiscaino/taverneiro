@@ -57,6 +57,9 @@ export class UpdateManager {
         fetcher,
         clock,
         token: () => (runtime.vault.has('github_token') ? runtime.vault.get('github_token') : ''),
+        ...(runtime.hosting === 'discloud'
+          ? { assetName: (v) => 'taverneiro-discloud-v' + v + '.zip' }
+          : {}),
       });
   }
   store() {
@@ -232,6 +235,8 @@ export class UpdateManager {
       let parsed;
       try {
         parsed = tools.validatePackage(bytes, fresh.versao, this.version);
+        if (this.runtime.hosting === 'discloud' && parsed.manifest.distribuicao !== 'discloud')
+          throw new Error('Esta instalação aceita somente pacotes Taverneiro para Discloud.');
       } catch (e) {
         throw new UserError(e.message);
       }
@@ -285,6 +290,7 @@ export class UpdateManager {
         newLock = JSON.parse(parsed.files.get('package-lock.json'));
       const dependenciesChanged =
         lockDependencies(oldLock) !== lockDependencies(newLock) ||
+        (this.runtime.hosting === 'discloud' && changed.includes('requirements.txt')) ||
         !existsSync(resolve(this.runtime.root, 'node_modules/discord.js/package.json'));
       const plan = {
         versao: fresh.versao,

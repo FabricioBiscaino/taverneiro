@@ -1,3 +1,7 @@
+# Cópia para Discloud
+
+Esta cópia adapta o Taverneiro para Linux, painel HTTPS e dados persistentes. Consulte [DISCLOUD.md](DISCLOUD.md). A instalação original em `E:\Projetos\FabricioDBA\Taverneiro` permanece separada.
+
 # Taverneiro
 
 Bot em português para a comunidade **Taverna do Norte**, com painel exclusivo de administradores, XP, quiz, música, eventos, atendimento, promoções Steam/Epic e divulgação de streamers.

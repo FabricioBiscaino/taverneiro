@@ -11,6 +11,7 @@ import { promisify } from 'node:util';
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import ffmpegPath from 'ffmpeg-static';
+const ffmpegBinary = process.env.FFMPEG_PATH || ffmpegPath;
 import {
   ActionRowBuilder,
   ButtonBuilder,
@@ -452,7 +453,7 @@ export class MusicService {
         '5',
       );
     const ffmpeg = spawn(
-      ffmpegPath,
+      ffmpegBinary,
       [
         ...args,
         '-i',

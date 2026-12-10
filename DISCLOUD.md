@@ -1,0 +1,45 @@
+# Taverneiro na Discloud
+
+Esta cópia fica em `E:\Projetos\FabricioDBA\Taverneiro-Discloud`. O projeto original foi preservado. A aplicação continua atendendo a uma comunidade e mantém os 42 comandos e os recursos existentes.
+
+## Ambiente
+
+Docker com Node.js 24.17, Python, yt-dlp, FFmpeg, fontes e Opus. Código em `/app`; dados, banco, backups, chave do cofre e trabalhos de atualização em `/home/discloud/taverneiro`. O painel escuta em `0.0.0.0:8080`, com origem pública fixa e HTTPS terminado pela Discloud.
+
+O domínio proposto é `https://taverneiro.discloud.app`, sujeito à disponibilidade. Cadastre no Discord Developer Portal a URL OAuth2 **`https://taverneiro.discloud.app/oauth/callback`**. Se o domínio mudar, ajuste também `PUBLIC_ORIGIN`. O acesso continua restrito ao proprietário ou a membros com permissão Administrador; manter sessão, PKCE, state, validação de origem e CSRF é obrigatório.
+
+## Preparar o envio
+
+```powershell
+npm.cmd ci
+npm.cmd run test:discloud
+npm.cmd run package:discloud
+```
+
+Envie `work/taverneiro-discloud-v3.5.1.zip` como site, usando `Dockerfile` e 1024 MB. O pacote contém somente código e exemplos. Não contém `config.json`, `runtime.json`, banco, backups, credenciais ou dependências do Windows.
+
+## Migrar a instalação atual
+
+1. Durante a preparação, mantenha o bot antigo funcionando. Gere um backup consistente pelo painel de origem; não copie um SQLite aberto e esqueça seus arquivos WAL.
+2. Guarde o backup, `config.json` e `runtime.json` em `work/migracao` desta cópia. Esses arquivos são privados e ignorados pelo Git. Eles permitem identificar a comunidade e a aplicação em uso.
+3. A primeira implantação inicia em espera, sem conectar o bot e sem criar um banco vazio. Envie o backup consistente separadamente para `/app/migracao/taverna.sqlite` pelo gerenciador privado de arquivos da hospedagem e configure `TAVERNA_IMPORT_FILE=migracao/taverna.sqlite`. O importador faz uma única cópia verificada para o volume. Nunca substitui automaticamente um banco existente.
+4. Configure nas variáveis privadas `DISCORD_APPLICATION_ID`, `DISCORD_GUILD_ID`, `DISCORD_TOKEN` e `DISCORD_CLIENT_SECRET`. IDs precisam corresponder à instalação atual. Veja `.env.example` para Twitch, Kick e YouTube, se usados.
+5. O cofre DPAPI pertence ao Windows/usuário de origem. As credenciais precisam ser recadastradas no ambiente privado para conversão ao cofre Linux; um banco com credencial Windows faltante permanece em espera. Não compartilhe os valores pelo chat, Git ou Releases.
+6. O primeiro cofre Linux gera `chave-cofre.key` no volume, com permissão restrita. Preserve essa chave em backup privado além do SQLite. Também é possível fornecer `TAVERNA_MASTER_KEY` pelo gerenciador de segredos. Se o banco já usar AES e a chave estiver ausente, a aplicação recusa gerar outra chave.
+7. Antes da troca definitiva, pare o bot antigo pelo controle oficial e faça o backup final. Mantenha a execução antiga parada para não publicar mensagens/comandos duas vezes. Confira XP, históricos e configurações na cópia; depois inicie o bot pelo painel novo. O padrão `TAVERNA_AUTO_START=0` evita conexão antecipada. A escolha posterior de iniciar/parar fica persistida no volume.
+
+Não mude a conta do Discord nem crie outro aplicativo durante esta migração. O painel web novo pode pedir um novo login.
+
+## Atualizações
+
+O supervisor principal continua ativo enquanto troca o painel e o bot. O painel aceita somente pacotes `taverneiro-discloud-vX.Y.Z.zip`, de uma Release estável, com digest SHA-256 e manifesto `distribuicao=discloud`. Pacotes comuns do Windows não são instalados nesta cópia.
+
+Prepare, revise e confirme pelo menu Atualizações. O bot é encerrado, um backup SQLite consistente é criado e os arquivos são verificados. Dependências usam ambiente sem credenciais. A nova instância abre em manutenção, verifica a versão, integridade e preservação dos dados antes de liberar gravações e reconectar o bot. Uma falha anterior à liberação usa o retorno de código e banco do atualizador. Após a liberação, não há restauração automática do banco.
+
+Atualização pela aplicação não substitui a imagem original da hospedagem. Rebuild ou troca da imagem base exige uma manutenção própria com pacote atual, backup externo de dados/chave e validação do volume. Não exclua a aplicação para atualizar.
+
+## Limites desta preparação
+
+O backup de produção e as credenciais não fazem parte do repositório. A migração do bot real só pode ser concluída depois de recebê-los e parar a instância antiga. Os testes locais usam apenas dados fictícios, sem login nem publicações reais no Discord.
+
+Referência: https://docs.discloud.com/configurations/dockerfile

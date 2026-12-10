@@ -222,7 +222,7 @@ export class PanelAuth {
     }).toString();
     return {
       url: url.href,
-      cookie: `taverna_oauth=${binding}; HttpOnly; SameSite=Lax; Path=/; Max-Age=300`,
+      cookie: `taverna_oauth=${binding}; HttpOnly; SameSite=Lax; Path=/; Max-Age=300${this.origin.startsWith('https:') ? '; Secure' : ''}`,
     };
   }
   async callback(url, cookieHeader) {
@@ -296,8 +296,9 @@ export class PanelAuth {
     return {
       session,
       cookies: [
-        `taverna_session=${id}; HttpOnly; SameSite=Lax; Path=/; Max-Age=1200`,
-        'taverna_oauth=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0',
+        `taverna_session=${id}; HttpOnly; SameSite=Lax; Path=/; Max-Age=1200${this.origin.startsWith('https:') ? '; Secure' : ''}`,
+        'taverna_oauth=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' +
+          (this.origin.startsWith('https:') ? '; Secure' : ''),
       ],
     };
   }

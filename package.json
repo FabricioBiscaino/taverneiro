@@ -1,6 +1,6 @@
 {
   "name": "taverna-do-norte-bot",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "private": true,
   "type": "module",
   "description": "Taverneiro: participação, XP, Steam, música, SQLite e painel restrito a administradores.",
@@ -10,7 +10,10 @@
   "scripts": {
     "start": "node src/index.js",
     "painel": "node scripts/painel.js",
-    "diagnostico": "node scripts/diagnostico.js"
+    "diagnostico": "node scripts/diagnostico.js",
+    "start:discloud": "node scripts/discloud/supervisor.js",
+    "test:discloud": "node --test scripts/discloud/*.test.js",
+    "package:discloud": "node scripts/discloud/package.js"
   },
   "dependencies": {
     "@discordjs/voice": "0.19.2",

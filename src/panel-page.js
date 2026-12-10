@@ -1,4 +1,4 @@
-import { UPDATE_NAV,UPDATE_PANE,UPDATE_SCRIPT } from './update-panel.js';
+import { UPDATE_NAV, UPDATE_PANE, UPDATE_SCRIPT } from './update-panel.js';
 import {
   MANAGEMENT_NAV,
   MANAGEMENT_PANES,
@@ -62,9 +62,9 @@ function shell(body, nonce = '', script = '') {
 function header(user = '') {
   return `<header><img src="/logo.png" alt="Taverneiro"><div><div class="brand">TAVERNA DO NORTE</div><h1>O Balcão do Taverneiro</h1><span class="muted">Comunidade, partidas e música em um só lugar.</span><div><small class="version">Taverneiro · Versão ${escapeHtml(BOT_VERSION)}</small></div></div>${user ? `<div class="header-actions"><small>${escapeHtml(user)}<br>Administrador verificado no Discord</small><br><button class="secondary" id="logout">Sair</button></div>` : ''}</header>`;
 }
-export function loginPage(message = '') {
+export function loginPage(message = '', { origin = 'http://127.0.0.1:8765' } = {}) {
   return shell(
-    `<main class="login">${header()}<section class="card"><h2>Entre com o Discord</h2><p>O painel é exclusivo para membros da Taverna do Norte que tenham a permissão <strong>Administrador</strong>.</p>${message ? `<p class="error">${escapeHtml(message)}</p>` : ''}<p><a class="button" href="/login">Entrar com Discord</a></p><p class="muted">Sua senha é informada somente no Discord. O Taverneiro verifica seu acesso ao servidor.</p></section><p class="note">Primeiro uso na hospedagem: execute atalhos/instalacao/Configurar.cmd e cadastre a URL de retorno <strong>http://127.0.0.1:8765/oauth/callback</strong> na aplicação do Discord. O token fica criptografado no cofre do Windows, dentro do SQLite.</p></main>`,
+    `<main class="login">${header()}<section class="card"><h2>Entre com o Discord</h2><p>O painel é exclusivo para membros da Taverna do Norte que tenham a permissão <strong>Administrador</strong>.</p>${message ? `<p class="error">${escapeHtml(message)}</p>` : ''}<p><a class="button" href="/login">Entrar com Discord</a></p><p class="muted">Sua senha é informada somente no Discord. O Taverneiro verifica seu acesso ao servidor.</p></section><p class="note">${origin.startsWith('https:') ? 'Configure as credenciais nos campos privados da hospedagem.' : 'Execute atalhos/instalacao/Configurar.cmd.'} Cadastre a URL de retorno <strong>${escapeHtml(origin)}/oauth/callback</strong> na aplicação do Discord.</p></main>`,
   );
 }
 export function adminPage({

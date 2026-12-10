@@ -167,17 +167,31 @@ export function createPanelServer({
   auth = null,
   onUpdateReady = null,
   updateService = null,
+  publicOrigin = null,
+  maintenance = () => false,
 }) {
-  const origin = `http://127.0.0.1:${port}`,
-    security =
-      auth ??
-      new PanelAuth({
-        vault: runtime.vault,
-        applicationId: runtime.settings.data.applicationId,
-        guildId: defaults.guildId,
-        origin,
-        fetcher,
-      });
+  const origin = publicOrigin ?? `http://127.0.0.1:${port}`;
+  const expected = new URL(origin);
+  if (
+    publicOrigin &&
+    (expected.protocol !== 'https:' ||
+      expected.username ||
+      expected.password ||
+      expected.pathname !== '/' ||
+      expected.search ||
+      expected.hash ||
+      expected.origin !== publicOrigin)
+  )
+    throw new Error('O painel público exige uma origem HTTPS completa, sem caminho.');
+  const security =
+    auth ??
+    new PanelAuth({
+      vault: runtime.vault,
+      applicationId: runtime.settings.data.applicationId,
+      guildId: defaults.guildId,
+      origin,
+      fetcher,
+    });
   const updater =
     updateService ??
     new UpdateManager({
@@ -240,9 +254,9 @@ export function createPanelServer({
       });
       res.end();
     };
-    // SEGURANÇA: o painel é local. Não troque por 0.0.0.0 nem aceite Host arbitrário.
-    if (req.headers.host !== `127.0.0.1:${port}`)
-      return json(403, { mensagem: 'Use somente o endereço local autorizado do painel.' });
+    // O Host permanece fixo, inclusive quando há um proxy HTTPS na hospedagem.
+    if (req.headers.host !== expected.host)
+      return json(403, { mensagem: 'Use somente o endereço autorizado do painel.' });
     const url = new URL(req.url, origin),
       path = url.pathname;
     const rateKey = path === '/login' || path === '/oauth/callback' ? 'login' : 'geral',
@@ -254,6 +268,8 @@ export function createPanelServer({
     try {
       if (req.method === 'GET' && path === '/api/saude-painel')
         return json(200, { versao: BOT_VERSION, instancia: instanceId });
+      if (maintenance())
+        return json(503, { mensagem: 'Atualização em validação. Aguarde a liberação do painel.' });
       if (req.method === 'GET' && path === '/logo.png') {
         const selected =
           url.searchParams.get('padrao') !== '1'
@@ -296,6 +312,7 @@ export function createPanelServer({
               error.message === 'Entre com sua conta do Discord para acessar o painel.'
                 ? ''
                 : error.message,
+              { origin },
             ),
           );
         throw error;
@@ -530,7 +547,11 @@ export function createPanelServer({
             return json(
               200,
               { mensagem: 'Sessão encerrada.' },
-              { 'Set-Cookie': 'taverna_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' },
+              {
+                'Set-Cookie':
+                  'taverna_session=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0' +
+                  (publicOrigin ? '; Secure' : ''),
+              },
             );
           }
           if (path === '/api/backup') {
@@ -726,7 +747,7 @@ export function createPanelServer({
                 )
               ? error.message
               : 'Não foi possível concluir a operação. Confira a configuração da hospedagem.';
-        if (path === '/oauth/callback') return html(status, loginPage(message));
+        if (path === '/oauth/callback') return html(status, loginPage(message, { origin }));
         json(status, { mensagem: message });
       }
     }

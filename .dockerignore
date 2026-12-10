@@ -1,0 +1,16 @@
+.git
+node_modules
+.venv
+work
+data
+runtime.json
+config.json
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.zip
+**/*.test.js

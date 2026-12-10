@@ -38,10 +38,16 @@ async function limited(response, max) {
   return Buffer.concat(chunks);
 }
 export class GithubUpdates {
-  constructor({ fetcher = fetch, token = () => '', clock = Date.now } = {}) {
+  constructor({
+    fetcher = fetch,
+    token = () => '',
+    clock = Date.now,
+    assetName = (v) => 'atualizacao-completa-2.x-para-' + v + '.zip',
+  } = {}) {
     this.fetcher = fetcher;
     this.token = token;
     this.clock = clock;
+    this.assetName = assetName;
     this.blockedUntil = 0;
   }
   async request(url, accept = 'application/vnd.github+json') {
@@ -118,7 +124,7 @@ export class GithubUpdates {
     } catch {
       throw new UserError('Confira a tag da Release: use v3.4.0, sem versões de teste.');
     }
-    const expected = 'atualizacao-completa-2.x-para-' + version + '.zip',
+    const expected = this.assetName(version),
       assets = (release.assets ?? []).filter((a) => a.name === expected);
     const asset = assets.length === 1 ? assets[0] : null;
     const available = compare(version, currentVersion) > 0;
