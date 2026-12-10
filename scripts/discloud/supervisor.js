@@ -3,7 +3,6 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { request } from 'node:http';
 import { createRequire } from 'node:module';
-import { DatabaseSync } from 'node:sqlite';
 import worker from '../atualizador-worker.cjs';
 import { inside } from './bootstrap.js';
 import { preserveStores } from './validation.js';
@@ -28,7 +27,7 @@ function start(job) {
   const current = child;
   current.on('message', (message) => {
     if (message?.type === 'CLOUD_UPDATE' && current === child && !updating)
-      void install(message.prepared).catch(() => {
+      void install(message.prepared, message.prepared?.recover === true).catch(() => {
         console.error(
           '[Taverneiro/Discloud] Atualização interrompida. Preserve os backups e consulte o painel.',
         );
@@ -173,6 +172,7 @@ async function install(prepared, recover = false) {
       stopPanel: stop,
       healthy,
       installDeps,
+      keepChildConnected: true,
     });
     if (['concluida', 'recuperada', 'falhou'].includes(result.estado) && child) {
       // Depois desta liberação nunca restaurar automaticamente um banco que já recebeu gravações.
@@ -184,6 +184,8 @@ async function install(prepared, recover = false) {
         );
       }
     }
+    // O supervisor continua vivo depois do trabalho; não bloqueia uma recuperação posterior.
+    helper.status(file, result.estado, result.mensagem, { helperPid: null });
   } finally {
     updating = false;
   }

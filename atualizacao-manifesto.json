@@ -1,239 +1,10 @@
 {
   "schema": 1,
-  "versao": "3.5.0",
-  "minimoAtualizador": "3.4.0",
+  "versao": "3.5.1",
+  "minimoAtualizador": "3.5.1",
   "nodeMajor": 24,
+  "distribuicao": "discloud",
   "arquivos": [
-    {
-      "nome": ".prettierignore",
-      "bytes": 92,
-      "sha256": "7d7e025a48dc3220c9889585683519b7b18fd4a89bc0c440778de5fb1d290250"
-    },
-    {
-      "nome": ".prettierrc.json",
-      "bytes": 155,
-      "sha256": "a93faff7b6ca317032d3227a68bd6fd6275499d9c45ac7e9accf891a39da819a"
-    },
-    {
-      "nome": "GUIA-DE-FUNCOES.md",
-      "bytes": 38054,
-      "sha256": "04435bc56c914620f6458862d1bd2cf90761913a92b7517640a992c81027bb52"
-    },
-    {
-      "nome": "LEIA-ME.md",
-      "bytes": 149737,
-      "sha256": "1c705dfbf3d50e4486f91d4894c872427d1d729eb1ab60b1d3e765891bcd67ce"
-    },
-    {
-      "nome": "assets/fonts/Cinzel.ttf",
-      "bytes": 125468,
-      "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
-    },
-    {
-      "nome": "assets/fonts/Nunito.ttf",
-      "bytes": 276932,
-      "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207"
-    },
-    {
-      "nome": "assets/fonts/OFL-Cinzel.txt",
-      "bytes": 4383,
-      "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
-    },
-    {
-      "nome": "assets/fonts/OFL-Nunito.txt",
-      "bytes": 4385,
-      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
-    },
-    {
-      "nome": "assets/guardiao-da-taverna-avatar.png",
-      "bytes": 1081745,
-      "sha256": "23dc46b4ddcc23233ae33534322301a544746a24d9ac6dddd6da61c07aa612fc"
-    },
-    {
-      "nome": "assets/quiz-perguntas.json",
-      "bytes": 29945,
-      "sha256": "439e6c430bfca7d83447e92a54a549ae5df7dca2f7c9f19d9eedd4840e94a0af"
-    },
-    {
-      "nome": "atalhos/backup/Backup do banco.cmd",
-      "bytes": 61,
-      "sha256": "55a7253650245dd2fcd3c01863fb6af7109f51fe0a23548dfb812b60c089318d"
-    },
-    {
-      "nome": "atalhos/backup/Restaurar backup.cmd",
-      "bytes": 130,
-      "sha256": "b259ef0ee4bf38867aa29d454e675bade3841b3d815223eee55a6dcad03aebf2"
-    },
-    {
-      "nome": "atalhos/diagnostico/Diagnosticar painel.cmd",
-      "bytes": 117,
-      "sha256": "33f48c08409bbf305aaf86c25712a3fb5388800fe2c3a8396a4fd3f0533eb339"
-    },
-    {
-      "nome": "atalhos/diagnostico/Diagnosticar segundo plano.cmd",
-      "bytes": 251,
-      "sha256": "35a279009802eae1c0d944a1862f5523e3966162041a1b5f5e25be8c6c8b53f6"
-    },
-    {
-      "nome": "atalhos/diagnostico/Diagnostico.cmd",
-      "bytes": 67,
-      "sha256": "0541ae47a17b7b1d970cb4de16765554aa7416a17851c18469f8b3de29c25661"
-    },
-    {
-      "nome": "atalhos/execucao/Ativar segundo plano.cmd",
-      "bytes": 444,
-      "sha256": "a8af87a7bad7c2b93dad4585334ee3d5ad83f417e16bbf708a54b9795a6549a6"
-    },
-    {
-      "nome": "atalhos/execucao/Desativar inicio automatico.cmd",
-      "bytes": 185,
-      "sha256": "de14754e22ccdc9fe236e5359e1d4c33f051883949c5230e8a24b656bab8fe15"
-    },
-    {
-      "nome": "atalhos/execucao/Iniciar em segundo plano.cmd",
-      "bytes": 185,
-      "sha256": "198cecf3292bd2d02dc3f2b2da5c05bf549ceca7ba9427b7aa47a4f5ebc6deee"
-    },
-    {
-      "nome": "atalhos/execucao/Iniciar.cmd",
-      "bytes": 400,
-      "sha256": "ee10b74da7de32dd1198ec5085543cf99124c5b3274ea5fad28651dd4d6c2272"
-    },
-    {
-      "nome": "atalhos/execucao/Parar segundo plano.cmd",
-      "bytes": 183,
-      "sha256": "0632af8068836471f279a23fd68aed3dfc5a39bee4111ff00565a2fd4f6dd83c"
-    },
-    {
-      "nome": "atalhos/execucao/Status segundo plano.cmd",
-      "bytes": 168,
-      "sha256": "45630bb0a971a313925965ede153795091508a9d42fef640988c33800e911e53"
-    },
-    {
-      "nome": "atalhos/instalacao/Configurar.cmd",
-      "bytes": 131,
-      "sha256": "82343becd87b0c6a4eb92ae2804132d6392c8bc5fc2960c6f22bf47dbbc4f7e2"
-    },
-    {
-      "nome": "atalhos/instalacao/Instalar.cmd",
-      "bytes": 129,
-      "sha256": "9a6a723a950aee4360c059a4ef0b904e99536cca1ff7a418e087c69e8f5b7e48"
-    },
-    {
-      "nome": "atalhos/manutencao/Recuperar atualizacao.cmd",
-      "bytes": 75,
-      "sha256": "69195c7e581a10a3a85208a6e8b2017d183cc1829bef8c9d11f1e934e5ef62d3"
-    },
-    {
-      "nome": "atalhos/painel/Painel.cmd",
-      "bytes": 122,
-      "sha256": "042f818c12018a503ebf2586e294a30cc48c92830091cd2250d98ba8dfc6426e"
-    },
-    {
-      "nome": "logo.png",
-      "bytes": 2676550,
-      "sha256": "8bc358eecbe2d03c8abda6c2bca9999dc400613ebee0fd561928409c13fdbe9d"
-    },
-    {
-      "nome": "package-lock.json",
-      "bytes": 41869,
-      "sha256": "9b30839ebbbf1288a294c362bfeb37ace421a6d73222eade36bb89f06654669f"
-    },
-    {
-      "nome": "package.json",
-      "bytes": 620,
-      "sha256": "b0bd4f1f0213aca016ee0c676fdf4a96f7b5011d2422c7d2b12fd96a2fa6e503"
-    },
-    {
-      "nome": "requirements.txt",
-      "bytes": 28,
-      "sha256": "5ddc294c7868e5039f3b060035c6bd92cd28fb067dd3b1be15fc3c749eccf842"
-    },
-    {
-      "nome": "scripts/Configurar.ps1",
-      "bytes": 3945,
-      "sha256": "a772298a636cae627d9b53b72677f060bd4cca4a8bfee865aef370abbde9859a"
-    },
-    {
-      "nome": "scripts/Instalar.ps1",
-      "bytes": 1711,
-      "sha256": "056c4d61da8a20d9fc9906f45f80a890212a7d4d51fac1f6003c8065dd98791e"
-    },
-    {
-      "nome": "scripts/Restaurar.ps1",
-      "bytes": 414,
-      "sha256": "f105c1a304a84986e8b1f4fb325bc1b5bc6d816e3b3d436011100c3e8d462f12"
-    },
-    {
-      "nome": "scripts/atualizador-pacote.cjs",
-      "bytes": 9606,
-      "sha256": "c83fe5a1ff27bc7601a6c89620b00b8d8fec21eed06fbbf2716be9e6d6e19eb7"
-    },
-    {
-      "nome": "scripts/atualizador-worker.cjs",
-      "bytes": 15949,
-      "sha256": "d83744b31389a61f295e6b8420dfe1d8a6a518ea1f0a181cbaeacd2b5676a46b"
-    },
-    {
-      "nome": "scripts/banco.js",
-      "bytes": 1233,
-      "sha256": "c2e8d4751f4c94995d0c7c9048731c4b0b3199cec7e2c432e52b8ce563ca2296"
-    },
-    {
-      "nome": "scripts/configurar-seguro.js",
-      "bytes": 3406,
-      "sha256": "9e489c4be4c08dc6de8c59d050086ff42aa917e26c778b423d97591c6e522d59"
-    },
-    {
-      "nome": "scripts/diagnostico-painel.js",
-      "bytes": 1201,
-      "sha256": "6dee3757ecf54a93ddf2d5884b74652872a71d1c405f7f3fd45f2088afa400b3"
-    },
-    {
-      "nome": "scripts/diagnostico-vbs.vbs",
-      "bytes": 90,
-      "sha256": "2ab61ea80a35de7fd759983d08e2cc4fb5c8b830ab8146beb0ea18e2d25ea5a8"
-    },
-    {
-      "nome": "scripts/diagnostico.js",
-      "bytes": 3060,
-      "sha256": "a86e8811b708fdb6ca88c7969788919fdcfa6d21faea3f1e790cee2ec6812212"
-    },
-    {
-      "nome": "scripts/painel.js",
-      "bytes": 3439,
-      "sha256": "96ba5908e56c372174a8880bd6ae13e96ef2e9a2723c372fe3449c096dfce3b2"
-    },
-    {
-      "nome": "scripts/recuperar-atualizacao.cjs",
-      "bytes": 1655,
-      "sha256": "de9baf9922967d8b9da3592543906f82a93db8429ac820beaaf749888ea079d5"
-    },
-    {
-      "nome": "scripts/segundo-plano.js",
-      "bytes": 5884,
-      "sha256": "e3cc2cd51b953053ae4ce32d627271c8961d3bf5bfed39854517de5a507e9913"
-    },
-    {
-      "nome": "scripts/segundo-plano.vbs",
-      "bytes": 692,
-      "sha256": "5af393b142810f50f7ebe159f16b648c8796ee28966c5d1b5d2cb74f10104dc5"
-    },
-    {
-      "nome": "scripts/verificar-dependencias.js",
-      "bytes": 2436,
-      "sha256": "8456b3c181043ae998ba394f7e69d34ab6af03d960099b33804528f4ffca632e"
-    },
-    {
-      "nome": "scripts/windows-background.ps1",
-      "bytes": 12515,
-      "sha256": "cc3be3398b6a9b3517ad7e6df01c78ec68b63365623f89944710e21ee80a8e27"
-    },
-    {
-      "nome": "scripts/windows-dpapi.ps1",
-      "bytes": 960,
-      "sha256": "c885abc02f93a34efeef1be843a32ec7ef7a3b145358107cc70f7c74e760a610"
-    },
     {
       "nome": "src/activities-cards.js",
       "bytes": 14147,
@@ -661,13 +432,13 @@
     },
     {
       "nome": "src/music.js",
-      "bytes": 24460,
-      "sha256": "556e615a3e014b89374eafc43b7143f72e6e39e9f9a8cad5050480ef7b43207c"
+      "bytes": 24522,
+      "sha256": "9a2a0a329975f5a0e35801bbe4a1eadc202c24d32068e40a40167923b6720e3f"
     },
     {
       "nome": "src/panel-auth.js",
-      "bytes": 14640,
-      "sha256": "7ccaef33b5f17ba6f2de921b1c6c4ced14605c6ee9ecb06ab8c80740a0eea640"
+      "bytes": 14812,
+      "sha256": "2b366590884e20ebcd82368faf38f07e6da8c4d7802d88265b52a2ed823cffec"
     },
     {
       "nome": "src/panel-avatar.js",
@@ -716,8 +487,8 @@
     },
     {
       "nome": "src/panel-page.js",
-      "bytes": 22388,
-      "sha256": "d129776967f40c4c3a984e1bc60caa2639940cabe65e0a7d9c6b1fe763af5361"
+      "bytes": 22437,
+      "sha256": "0dc0043e4429a6ab4e0d167466d2f426681c14e5b7bbb77afbcd19a89982e479"
     },
     {
       "nome": "src/panel-previews.js",
@@ -726,8 +497,8 @@
     },
     {
       "nome": "src/panel-server.js",
-      "bytes": 31852,
-      "sha256": "6063105f85d4edaf124714521721e0dc5294b7ef1d667b9fc7f50ab0cb9ba867"
+      "bytes": 32528,
+      "sha256": "0729ad1ea15c3ca30f0bf321c12e68a59df27a174eb3aa1efad95257331c1629"
     },
     {
       "nome": "src/panel-settings.js",
@@ -866,8 +637,8 @@
     },
     {
       "nome": "src/update-github.js",
-      "bytes": 7409,
-      "sha256": "8378c01a4f36bb0c080633e2299d6d6bc40c5653f1998045762ed561c75a73b0"
+      "bytes": 7498,
+      "sha256": "e0937e3665a704cf0c13026811347b2d0f04af7c06f7b071565e718e6cce1998"
     },
     {
       "nome": "src/update-handoff.js",
@@ -876,8 +647,8 @@
     },
     {
       "nome": "src/update-manager.js",
-      "bytes": 18787,
-      "sha256": "853bd4120fa17995b840ec1840a4c88975aaa7b21af89835f9a2ce4ac0815b7b"
+      "bytes": 19200,
+      "sha256": "9199345eebcc0e6ddc30a1580a2402c0f42daa89ca3f389418e29060c363dfd8"
     },
     {
       "nome": "src/update-panel.js",
@@ -933,7 +704,291 @@
       "nome": "src/xp.js",
       "bytes": 8158,
       "sha256": "3375c60ae7a8c2f7a4a5051f9b4adec34e37866ac800295d1f2e595793293bf2"
+    },
+    {
+      "nome": "scripts/Configurar.ps1",
+      "bytes": 3945,
+      "sha256": "a772298a636cae627d9b53b72677f060bd4cca4a8bfee865aef370abbde9859a"
+    },
+    {
+      "nome": "scripts/Instalar.ps1",
+      "bytes": 1711,
+      "sha256": "056c4d61da8a20d9fc9906f45f80a890212a7d4d51fac1f6003c8065dd98791e"
+    },
+    {
+      "nome": "scripts/Restaurar.ps1",
+      "bytes": 414,
+      "sha256": "f105c1a304a84986e8b1f4fb325bc1b5bc6d816e3b3d436011100c3e8d462f12"
+    },
+    {
+      "nome": "scripts/atualizador-pacote.cjs",
+      "bytes": 10156,
+      "sha256": "695d7d8beee3bf719c586c2cab0919099edaf1a7bd700490922d456f7c4ea651"
+    },
+    {
+      "nome": "scripts/atualizador-worker.cjs",
+      "bytes": 16055,
+      "sha256": "c6189a0c1d89eb4cb9feec0f2127a3bacb91ff2025045f7f3d9785b1a69e8710"
+    },
+    {
+      "nome": "scripts/banco.js",
+      "bytes": 1233,
+      "sha256": "c2e8d4751f4c94995d0c7c9048731c4b0b3199cec7e2c432e52b8ce563ca2296"
+    },
+    {
+      "nome": "scripts/configurar-seguro.js",
+      "bytes": 3406,
+      "sha256": "9e489c4be4c08dc6de8c59d050086ff42aa917e26c778b423d97591c6e522d59"
+    },
+    {
+      "nome": "scripts/diagnostico-painel.js",
+      "bytes": 1201,
+      "sha256": "6dee3757ecf54a93ddf2d5884b74652872a71d1c405f7f3fd45f2088afa400b3"
+    },
+    {
+      "nome": "scripts/diagnostico-vbs.vbs",
+      "bytes": 90,
+      "sha256": "2ab61ea80a35de7fd759983d08e2cc4fb5c8b830ab8146beb0ea18e2d25ea5a8"
+    },
+    {
+      "nome": "scripts/diagnostico.js",
+      "bytes": 3060,
+      "sha256": "a86e8811b708fdb6ca88c7969788919fdcfa6d21faea3f1e790cee2ec6812212"
+    },
+    {
+      "nome": "scripts/discloud/bootstrap.js",
+      "bytes": 7569,
+      "sha256": "068c4969a1d2330da4bed4efb5a4ce512504db07499284c80bca18212e6cf4aa"
+    },
+    {
+      "nome": "scripts/discloud/package.js",
+      "bytes": 2149,
+      "sha256": "647b16c1d4d8ca43c06e49e7fbe0afe79527b5abc5c9130c779614de08138154"
+    },
+    {
+      "nome": "scripts/discloud/service.js",
+      "bytes": 5089,
+      "sha256": "e6be504e9c488035ce946d5c02d5febe5fcd4e2fdb92be5589fa8b99bc3e6b3c"
+    },
+    {
+      "nome": "scripts/discloud/supervisor.js",
+      "bytes": 6967,
+      "sha256": "4db7804f76e1ac41f0ddef6dba3b3b18937f861a41316363d63469a6c1152e23"
+    },
+    {
+      "nome": "scripts/discloud/validation.js",
+      "bytes": 2121,
+      "sha256": "bb29e567c5607d6d39e40737be748dd1297a631d1be38fb08fac3b65cceeaa6f"
+    },
+    {
+      "nome": "scripts/discloud/zip.js",
+      "bytes": 5463,
+      "sha256": "4e8f0e55b6b2d398f0e8ba8bba02dfd56ea1a1c90857cd59dd7576b8194c3e76"
+    },
+    {
+      "nome": "scripts/painel.js",
+      "bytes": 3439,
+      "sha256": "96ba5908e56c372174a8880bd6ae13e96ef2e9a2723c372fe3449c096dfce3b2"
+    },
+    {
+      "nome": "scripts/recuperar-atualizacao.cjs",
+      "bytes": 1655,
+      "sha256": "de9baf9922967d8b9da3592543906f82a93db8429ac820beaaf749888ea079d5"
+    },
+    {
+      "nome": "scripts/segundo-plano.js",
+      "bytes": 5884,
+      "sha256": "e3cc2cd51b953053ae4ce32d627271c8961d3bf5bfed39854517de5a507e9913"
+    },
+    {
+      "nome": "scripts/segundo-plano.vbs",
+      "bytes": 692,
+      "sha256": "5af393b142810f50f7ebe159f16b648c8796ee28966c5d1b5d2cb74f10104dc5"
+    },
+    {
+      "nome": "scripts/verificar-dependencias.js",
+      "bytes": 2436,
+      "sha256": "8456b3c181043ae998ba394f7e69d34ab6af03d960099b33804528f4ffca632e"
+    },
+    {
+      "nome": "scripts/windows-background.ps1",
+      "bytes": 12515,
+      "sha256": "cc3be3398b6a9b3517ad7e6df01c78ec68b63365623f89944710e21ee80a8e27"
+    },
+    {
+      "nome": "scripts/windows-dpapi.ps1",
+      "bytes": 960,
+      "sha256": "c885abc02f93a34efeef1be843a32ec7ef7a3b145358107cc70f7c74e760a610"
+    },
+    {
+      "nome": "assets/fonts/Cinzel.ttf",
+      "bytes": 125468,
+      "sha256": "f4d83d34d1f6c741193e4acf4b3dff9531e5a67b6aa65228d00a7db72a4e0f34"
+    },
+    {
+      "nome": "assets/fonts/Nunito.ttf",
+      "bytes": 276932,
+      "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207"
+    },
+    {
+      "nome": "assets/fonts/OFL-Cinzel.txt",
+      "bytes": 4383,
+      "sha256": "f2b3029aba64c378bf0963b62945eee15e564fe4330b934c8f2eb058282b5e83"
+    },
+    {
+      "nome": "assets/fonts/OFL-Nunito.txt",
+      "bytes": 4385,
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65"
+    },
+    {
+      "nome": "assets/guardiao-da-taverna-avatar.png",
+      "bytes": 1081745,
+      "sha256": "23dc46b4ddcc23233ae33534322301a544746a24d9ac6dddd6da61c07aa612fc"
+    },
+    {
+      "nome": "assets/quiz-perguntas.json",
+      "bytes": 29945,
+      "sha256": "439e6c430bfca7d83447e92a54a549ae5df7dca2f7c9f19d9eedd4840e94a0af"
+    },
+    {
+      "nome": "atalhos/backup/Backup do banco.cmd",
+      "bytes": 61,
+      "sha256": "55a7253650245dd2fcd3c01863fb6af7109f51fe0a23548dfb812b60c089318d"
+    },
+    {
+      "nome": "atalhos/backup/Restaurar backup.cmd",
+      "bytes": 130,
+      "sha256": "b259ef0ee4bf38867aa29d454e675bade3841b3d815223eee55a6dcad03aebf2"
+    },
+    {
+      "nome": "atalhos/diagnostico/Diagnosticar painel.cmd",
+      "bytes": 117,
+      "sha256": "33f48c08409bbf305aaf86c25712a3fb5388800fe2c3a8396a4fd3f0533eb339"
+    },
+    {
+      "nome": "atalhos/diagnostico/Diagnosticar segundo plano.cmd",
+      "bytes": 251,
+      "sha256": "35a279009802eae1c0d944a1862f5523e3966162041a1b5f5e25be8c6c8b53f6"
+    },
+    {
+      "nome": "atalhos/diagnostico/Diagnostico.cmd",
+      "bytes": 67,
+      "sha256": "0541ae47a17b7b1d970cb4de16765554aa7416a17851c18469f8b3de29c25661"
+    },
+    {
+      "nome": "atalhos/execucao/Ativar segundo plano.cmd",
+      "bytes": 444,
+      "sha256": "a8af87a7bad7c2b93dad4585334ee3d5ad83f417e16bbf708a54b9795a6549a6"
+    },
+    {
+      "nome": "atalhos/execucao/Desativar inicio automatico.cmd",
+      "bytes": 185,
+      "sha256": "de14754e22ccdc9fe236e5359e1d4c33f051883949c5230e8a24b656bab8fe15"
+    },
+    {
+      "nome": "atalhos/execucao/Iniciar em segundo plano.cmd",
+      "bytes": 185,
+      "sha256": "198cecf3292bd2d02dc3f2b2da5c05bf549ceca7ba9427b7aa47a4f5ebc6deee"
+    },
+    {
+      "nome": "atalhos/execucao/Iniciar.cmd",
+      "bytes": 400,
+      "sha256": "ee10b74da7de32dd1198ec5085543cf99124c5b3274ea5fad28651dd4d6c2272"
+    },
+    {
+      "nome": "atalhos/execucao/Parar segundo plano.cmd",
+      "bytes": 183,
+      "sha256": "0632af8068836471f279a23fd68aed3dfc5a39bee4111ff00565a2fd4f6dd83c"
+    },
+    {
+      "nome": "atalhos/execucao/Status segundo plano.cmd",
+      "bytes": 168,
+      "sha256": "45630bb0a971a313925965ede153795091508a9d42fef640988c33800e911e53"
+    },
+    {
+      "nome": "atalhos/instalacao/Configurar.cmd",
+      "bytes": 131,
+      "sha256": "82343becd87b0c6a4eb92ae2804132d6392c8bc5fc2960c6f22bf47dbbc4f7e2"
+    },
+    {
+      "nome": "atalhos/instalacao/Instalar.cmd",
+      "bytes": 129,
+      "sha256": "9a6a723a950aee4360c059a4ef0b904e99536cca1ff7a418e087c69e8f5b7e48"
+    },
+    {
+      "nome": "atalhos/manutencao/Recuperar atualizacao.cmd",
+      "bytes": 75,
+      "sha256": "69195c7e581a10a3a85208a6e8b2017d183cc1829bef8c9d11f1e934e5ef62d3"
+    },
+    {
+      "nome": "atalhos/painel/Painel.cmd",
+      "bytes": 122,
+      "sha256": "042f818c12018a503ebf2586e294a30cc48c92830091cd2250d98ba8dfc6426e"
+    },
+    {
+      "nome": "package.json",
+      "bytes": 807,
+      "sha256": "57870daf2dd78fbb223f26746ba612643db4fea7e9e02005e99816c49c5e344a"
+    },
+    {
+      "nome": "package-lock.json",
+      "bytes": 41869,
+      "sha256": "99795738d5d7829dc6a6dddcdf515478f351e0f3a4859fe773c733ab41504f86"
+    },
+    {
+      "nome": "requirements.txt",
+      "bytes": 28,
+      "sha256": "5ddc294c7868e5039f3b060035c6bd92cd28fb067dd3b1be15fc3c749eccf842"
+    },
+    {
+      "nome": "config.example.json",
+      "bytes": 1443,
+      "sha256": "68b30ca41ea7eee1c06f625daf98761304d4c73acb83644ac91885c79e79da28"
+    },
+    {
+      "nome": "logo.png",
+      "bytes": 2676550,
+      "sha256": "8bc358eecbe2d03c8abda6c2bca9999dc400613ebee0fd561928409c13fdbe9d"
+    },
+    {
+      "nome": "README.md",
+      "bytes": 2396,
+      "sha256": "92234bc5aa2c97f3568810e56c368a49024b1e0f7e03d511083a236cc0605052"
+    },
+    {
+      "nome": "LEIA-ME.md",
+      "bytes": 149735,
+      "sha256": "d5e1f9a39e652f0f49a440e056f54a66e304c701c52789e500d1d046023522bf"
+    },
+    {
+      "nome": "GUIA-DE-FUNCOES.md",
+      "bytes": 38054,
+      "sha256": "04435bc56c914620f6458862d1bd2cf90761913a92b7517640a992c81027bb52"
+    },
+    {
+      "nome": "Dockerfile",
+      "bytes": 792,
+      "sha256": "8982af9c4477c63f57ec7dd84dcef685d54fd84b610c18a064b6db4574dbc4d0"
+    },
+    {
+      "nome": ".dockerignore",
+      "bytes": 128,
+      "sha256": "1a1d02b1371bcc2909f6cd3ed2ca991d273f7fa826def6bfe35c17ff5ba406d4"
+    },
+    {
+      "nome": "discloud.config",
+      "bytes": 82,
+      "sha256": "027fb65b176bbb0e049e21a8b6790f2845d7956a04802a5c67426e182c6d61e5"
+    },
+    {
+      "nome": ".env.example",
+      "bytes": 693,
+      "sha256": "538c2f50a6b0a7db478447b5a1484d2ff89d5ee9a01c95eb7b07208636f32e66"
+    },
+    {
+      "nome": "DISCLOUD.md",
+      "bytes": 4803,
+      "sha256": "468a5543eaaceb0cd90f2ed7959e92cea93cd7f0fe9bc079a000eabf331850af"
     }
-  ],
-  "remover": []
+  ]
 }

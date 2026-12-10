@@ -357,8 +357,10 @@ async function runJob(file, options = {}) {
             : 'O bot permaneceu parado.'),
         { concluido: Date.now() },
       );
-      if (child?.connected) child.disconnect();
-      child?.unref?.();
+      if (!options.keepChildConnected) {
+        if (child?.connected) child.disconnect();
+        child?.unref?.();
+      }
       return job;
     }
     await waitParent();
@@ -397,8 +399,10 @@ async function runJob(file, options = {}) {
           : 'A atualização foi cancelada antes de substituir arquivos. Prepare novamente.',
         { concluido: Date.now() },
       );
-      if (child?.connected) child.disconnect();
-      child?.unref?.();
+      if (!options.keepChildConnected) {
+        if (child?.connected) child.disconnect();
+        child?.unref?.();
+      }
       return job;
     } catch {
       if (child) await stop(child, job).catch(() => {});

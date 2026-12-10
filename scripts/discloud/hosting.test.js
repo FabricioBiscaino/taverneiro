@@ -7,6 +7,7 @@ import {
   existsSync,
   unlinkSync,
   readFileSync,
+  writeFileSync,
 } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { request } from 'node:http';
@@ -18,6 +19,7 @@ import { buildPackage } from './package.js';
 import { PanelAuth, PanelAuthError, administrator } from '../../src/panel-auth.js';
 import { createPanelServer } from '../../src/panel-server.js';
 import tools from '../atualizador-pacote.cjs';
+import worker from '../atualizador-worker.cjs';
 
 mkdirSync('work', { recursive: true });
 function directory() {
@@ -305,3 +307,84 @@ test('pacote Discloud possui manifesto próprio e exclui dados e credenciais', (
   assert.equal(parsed.files.has('Dockerfile'), true);
   assert.equal(parsed.files.has('scripts/discloud/supervisor.js'), true);
 });
+
+for (const scenario of [
+  { name: 'instalação Linux', keep: true, rollback: false },
+  { name: 'retorno Linux após falha', keep: true, rollback: true },
+  { name: 'comportamento original do auxiliar', keep: false, rollback: false },
+])
+  test(scenario.name + ' preserva dados e o ciclo de comunicação esperado', async () => {
+    const f = setup(),
+      p = buildPackage(),
+      parsed = tools.validatePackage(p.bytes, p.version, p.version),
+      id = 'a'.repeat(24),
+      folder = join(f.home, 'atualizacoes', id),
+      file = join(folder, 'job.json');
+    mkdirSync(folder, { recursive: true });
+    f.runtime.database.store('xp', { pontos: 891 });
+    const snapshot = await f.runtime.database.backup(join(f.home, 'backups'), { force: true });
+    f.runtime.database.close();
+    const databaseBackup = join(folder, 'database-before.sqlite');
+    copyFileSync(snapshot, databaseBackup);
+    for (const [name, bytes] of parsed.files) {
+      const target = join(f.root, ...name.split('/'));
+      mkdirSync(resolve(target, '..'), { recursive: true });
+      writeFileSync(target, bytes);
+    }
+    writeFileSync(join(folder, 'pacote.zip'), p.bytes);
+    writeFileSync(file, JSON.stringify({
+      schema: 1,
+      id,
+      nonce: 'b'.repeat(48),
+      root: f.root,
+      dataDir: f.home,
+      fromVersion: p.version,
+      toVersion: p.version,
+      digest: tools.sha(p.bytes),
+      databaseBackup,
+      databaseSha256: tools.sha(readFileSync(databaseBackup)),
+      expectedFiles: {},
+      changedNames: ['package.json'],
+      dependenciesChanged: false,
+      estado: 'aguardando_painel',
+      parentPid: 0,
+    }));
+    let disconnected = 0,
+      detached = 0,
+      checks = 0;
+    const result = await worker.runJob(file, {
+      keepChildConnected: scenario.keep,
+      waitParent: async () => {},
+      syntax: () => {},
+      startPanel: async () => ({
+        connected: true,
+        disconnect() {
+          disconnected++;
+        },
+        unref() {
+          detached++;
+        },
+      }),
+      stopPanel: async () => {},
+      healthy: async () => {
+        checks++;
+        if (scenario.rollback && checks === 1) {
+          const db = new DatabaseSync(join(f.home, 'taverna.sqlite'));
+          db.prepare("UPDATE stores SET value=? WHERE name='xp'").run('{"pontos":0}');
+          db.close();
+          return false;
+        }
+        preserveStores(databaseBackup, join(f.home, 'taverna.sqlite'));
+        return true;
+      },
+    });
+    assert.equal(result.estado, scenario.rollback ? 'recuperada' : 'concluida');
+    assert.equal(disconnected, scenario.keep ? 0 : 1);
+    assert.equal(detached, scenario.keep ? 0 : 1);
+    const db = new DatabaseSync(join(f.home, 'taverna.sqlite'), { readOnly: true });
+    assert.deepEqual(
+      JSON.parse(db.prepare("SELECT value FROM stores WHERE name='xp'").get().value),
+      { pontos: 891 },
+    );
+    db.close();
+  });

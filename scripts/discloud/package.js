@@ -53,9 +53,10 @@ export function buildPackage(root = process.cwd()) {
   return { bytes, version, manifest };
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { bytes, version } = buildPackage();
+  const { bytes, version, manifest } = buildPackage();
   mkdirSync('work', { recursive: true });
   const output = resolve('work', 'taverneiro-discloud-v' + version + '.zip');
   writeFileSync(output, bytes);
+  writeFileSync(tools.MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
   console.log('Pacote público preparado: ' + output + ' (sem banco e sem credenciais).');
 }
